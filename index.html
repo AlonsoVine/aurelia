@@ -1168,22 +1168,28 @@ Entreno: 3 sesiones, 192 min, 2 récords.</div></div>
     document.getElementById("fecha-hoy").textContent = "Hoy, " + dia + " de " + NOMBRES[m];
   })();
 
-  /* ---------- Laurel pequeño: hojas grandes y macizas para que se lea a 40 px ---------- */
+  /* ---------- Laurel pequeño: abierto arriba, atado abajo, hojas en pares que menguan hacia las puntas ---------- */
   (function () {
     var g = document.getElementById("laurel-dentro"), c = 24, r = 15.5;
-    var HOJITA = "M0,0 C2.6,-3.4 7.4,-3.8 11,0 C7.4,3.8 2.6,3.4 0,0Z";
+    var HOJITA = "M0,0 C2.4,-3.1 6.8,-3.4 10,0 C6.8,3.4 2.4,3.1 0,0Z";
+    function pos(ang, rr) { var a = ang * Math.PI / 180; return [c + rr * Math.cos(a), c + rr * Math.sin(a)]; }
+    function hoja(x, y, giro, esc) { g.appendChild(el("path", { d: HOJITA, fill: "currentColor", transform: "translate(" + x.toFixed(2) + " " + y.toFixed(2) + ") rotate(" + giro.toFixed(1) + ") scale(" + esc.toFixed(2) + ")" })); }
     [1, -1].forEach(function (s) {
       var p = [];
-      for (var a = 20; a <= 150; a += 10) { var gr = (90 + s * a) * Math.PI / 180; p.push((c + r * Math.cos(gr)).toFixed(2) + "," + (c + r * Math.sin(gr)).toFixed(2)); }
-      g.appendChild(el("path", { d: "M" + p.join(" L"), fill: "none", stroke: "currentColor", "stroke-width": "1.3", "stroke-linecap": "round" }));
+      for (var a = 14; a <= 134; a += 8) { var q = pos(90 + s * a, r); p.push(q[0].toFixed(2) + "," + q[1].toFixed(2)); }
+      g.appendChild(el("path", { d: "M" + p.join(" L"), fill: "none", stroke: "currentColor", "stroke-width": "1.1", "stroke-linecap": "round" }));
       for (var k = 0; k < 6; k++) {
-        var t = k / 5, ang = 90 + s * (28 + t * 122), fuera = k % 2 ? -1 : 1, rr = r + fuera * .6;
-        var x = c + rr * Math.cos(ang * Math.PI / 180), y = c + rr * Math.sin(ang * Math.PI / 180);
-        var giro = ang + s * 90 + s * fuera * -48, esc = (1.05 - t * .3).toFixed(2);
-        g.appendChild(el("path", { d: HOJITA, fill: "currentColor", transform: "translate(" + x.toFixed(2) + " " + y.toFixed(2) + ") rotate(" + giro.toFixed(1) + ") scale(" + esc + ")" }));
+        var t = k / 5, ang = 90 + s * (22 + t * 104), esc = 1 - t * .42;
+        [1, -1].forEach(function (fuera) {
+          var q = pos(ang, r + fuera * .5);
+          hoja(q[0], q[1], ang + s * 90 + s * fuera * (fuera > 0 ? -44 : -30), esc * (fuera > 0 ? .95 : .72));
+        });
       }
+      var tip = pos(90 + s * 134, r);                 /* hoja final, siguiendo la rama */
+      hoja(tip[0], tip[1], 90 + s * 134 + s * 90, .55);
     });
     g.appendChild(el("path", { d: "M24 40.2c-2.6-2.4-5.6-2.2-5.2.2.3 1.8 3.2 1.4 5.2-.2zm0 0c2.6-2.4 5.6-2.2 5.2.2-.3 1.8-3.2 1.4-5.2-.2z", fill: "currentColor" }));
+    g.appendChild(el("path", { d: "M23 41l-2.4 4.2M25 41l2.4 4.2", fill: "none", stroke: "currentColor", "stroke-width": ".9", "stroke-linecap": "round" }));
   })();
 
   /* ---------- La corona del hero (mismo trazado que Corona.jsx de la app) ---------- */
