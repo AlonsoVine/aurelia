@@ -29,7 +29,7 @@ dominio `aurelia.alonsovine.com` (`CNAME`). **No contiene el código de la app**
 
 - **Fidelidad al código de la app**: rangos y umbrales de XP, XP por acción, virtudes y coronas salen de
   `servidor/progreso.mjs` de `aurelia-app`. Si cambian allí, cámbialos aquí (constantes `RANGOS` y `CORONAS`
-  del script y la lista `.xp-tabla`).
+  del script y la lista `.edicto__lista`).
 - **Privacidad**: ni un dato personal del dueño (pesos, medidas, fechas, nombres de máquinas o de redes privadas).
   Nada apunta a servidores del dueño: solo a GitHub y a `/app/`. Las capturas usan datos de ejemplo inventados.
 - Para rehacer capturas: arranca la app con datos de ejemplo en una carpeta temporal (`AURELIA_DATOS=<tmp>`,
