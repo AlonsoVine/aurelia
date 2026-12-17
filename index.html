@@ -131,20 +131,24 @@ section{position:relative}
 .hero{padding:clamp(28px,5vw,64px) 0 clamp(64px,8vw,110px);overflow:hidden}
 .hero::before{content:"";position:absolute;inset:-10% -20% auto;height:120%;pointer-events:none;
   background:radial-gradient(40% 45% at 72% 40%,rgba(201,164,92,.14),transparent 70%),radial-gradient(30% 30% at 15% 10%,rgba(134,181,162,.06),transparent 70%)}
+/* el laurel gigante de fondo, solo en trazo */
+.hero__laurel{position:absolute;left:50%;top:50%;width:min(1180px,150vw);height:auto;transform:translate(-26%,-50%);pointer-events:none;overflow:visible;opacity:.07;color:var(--oro-claro)}
+.hero__laurel path,.hero__laurel g{fill:none;stroke:currentColor;stroke-width:.45}
 .hero__rejilla{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,5vw,72px);align-items:center}
-.hero__inscripcion{font-family:var(--display);font-size:.82rem;letter-spacing:.38em;color:var(--oro);font-weight:600}
+.hero__inscripcion{font-family:var(--display);font-size:.82rem;letter-spacing:.34em;color:var(--oro);font-weight:600;cursor:help;display:inline-block}
 .hero h1{font-size:clamp(2.6rem,6.2vw,5rem);line-height:1.02;margin-top:18px;letter-spacing:.005em}
 .hero h1 .linea2{display:block}
 .hero__sub{font-size:clamp(1.12rem,1.8vw,1.32rem);margin-top:22px;max-width:36ch;color:var(--hueso-2)}
 .hero__sub strong{color:var(--hueso)}
-.hero__acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.hero__sellos{display:flex;flex-wrap:wrap;gap:8px 18px;margin:22px 0 0;padding:0;list-style:none;font-size:.98rem;color:var(--hueso-2)}
-.hero__sellos li{display:flex;align-items:center;gap:8px}
-.hero__sellos li::before{content:"";width:6px;height:6px;transform:rotate(45deg);background:var(--oro)}
+.hero__sub-corto{display:none}
+.hero__acciones{display:flex;flex-wrap:wrap;align-items:flex-start;gap:14px;margin-top:32px}
+.cta{display:grid;justify-items:center;gap:8px}
+.cta__nota{font-size:.9rem;color:var(--hueso-3);letter-spacing:.02em}
+.boton--grande{min-height:58px;padding:0 32px;font-size:1.14rem}
 
 /* la tablilla: corona + hábitos de ejemplo */
 .tablilla{position:relative;display:grid;justify-items:center;gap:14px;padding:clamp(20px,3vw,32px);border-radius:28px;
-  background:linear-gradient(180deg,rgba(58,33,48,.75),rgba(44,24,34,.75));border:1px solid var(--vena);box-shadow:var(--sombra)}
+  background:linear-gradient(180deg,rgba(58,33,48,.92),rgba(44,24,34,.92));border:1px solid var(--vena);box-shadow:var(--sombra)}
 .tablilla::before{content:"";position:absolute;inset:8px;border-radius:22px;border:1px solid rgba(227,201,142,.07);pointer-events:none}
 .corona{position:relative;width:min(70vw,270px);aspect-ratio:1;margin:0 0 22px}
 .corona svg{width:100%;height:100%;overflow:visible}
@@ -156,7 +160,11 @@ section{position:relative}
 .corona__nervio{fill:none;stroke:rgba(201,164,92,.3);stroke-width:.7}
 .corona__hoja.es-dorada .corona__nervio{stroke:rgba(90,62,22,.55)}
 .corona.es-completa svg{filter:drop-shadow(0 0 22px rgba(227,201,142,.45))}
-@media (prefers-reduced-motion:no-preference){.corona.es-completa svg{animation:coronar 1.4s ease-out}}
+@media (prefers-reduced-motion:no-preference){
+  .corona.es-completa{animation:pulso .9s var(--ease)}
+  .corona.es-completa svg{animation:coronar 1.4s ease-out}
+}
+@keyframes pulso{0%{transform:scale(1)}35%{transform:scale(1.08)}100%{transform:scale(1)}}
 @keyframes coronar{from{filter:drop-shadow(0 0 0 rgba(227,201,142,0))}40%{filter:drop-shadow(0 0 38px rgba(227,201,142,.75))}}
 .corona__centro{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:2px;pointer-events:none}
 .corona__cifra{font:500 clamp(3.4rem,11vw,4.6rem)/.9 var(--display);color:var(--oro-claro)}
@@ -165,14 +173,25 @@ section{position:relative}
   font-family:var(--display);font-size:.78rem;letter-spacing:.28em;color:#2a1620;background:var(--oro-grad);padding:7px 14px;border-radius:999px;
   transition:opacity .5s,transform .5s var(--ease)}
 .corona.es-completa .corona__sello{opacity:1;transform:translate(-50%,0)}
+/* lluvia de laurel al completar el día */
+.lluvia{position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:28px;z-index:3}
+.lluvia svg{position:absolute;top:-40px;width:22px;height:22px;color:var(--oro-claro);animation:caer var(--d,2.6s) cubic-bezier(.3,.1,.6,1) var(--r,0s) forwards;opacity:0}
+@keyframes caer{0%{opacity:0;transform:translate(0,0) rotate(var(--g0,0deg))}10%{opacity:1}
+  50%{transform:translate(var(--x1,20px),48vh) rotate(var(--g1,180deg))}85%{opacity:.9}100%{opacity:0;transform:translate(var(--x2,-10px),92vh) rotate(var(--g2,320deg))}}
 .habitos-demo{width:100%;max-width:420px;display:grid;gap:7px;margin:0;padding:0;list-style:none}
-.habitos-demo__titulo{display:flex;justify-content:space-between;align-items:baseline;width:100%;max-width:420px;font-size:.95rem;color:var(--hueso-3)}
+.habitos-demo__titulo{display:flex;justify-content:space-between;align-items:baseline;gap:12px;width:100%;max-width:420px;font-size:.95rem;color:var(--hueso-3)}
 .habitos-demo__titulo b{font-family:var(--display);font-weight:600;color:var(--oro);letter-spacing:.12em;font-size:.82rem}
-.habito{display:flex;align-items:center;gap:14px;width:100%;min-height:48px;padding:6px 14px 6px 10px;border-radius:14px;border:1px solid var(--vena);
-  background:rgba(255,255,255,.025);color:var(--hueso);font:500 1.04rem/1.2 var(--texto);text-align:left;cursor:pointer;transition:border-color .2s,background .2s}
+.habitos-demo__titulo span{text-align:right}
+.habitos-demo__titulo .es-listo{color:var(--oro-claro)}
+.habito{position:relative;display:flex;align-items:center;gap:14px;width:100%;min-height:48px;padding:6px 14px 6px 10px;border-radius:14px;border:1px solid var(--vena);
+  background:rgba(255,255,255,.025);color:var(--hueso);font:500 1.04rem/1.2 var(--texto);text-align:left;cursor:pointer;transition:border-color .2s,background .2s,box-shadow .3s}
 .habito:hover{border-color:var(--vena-fuerte);background:rgba(255,255,255,.045)}
+/* halo en el siguiente hábito por marcar */
+.habito.es-siguiente{border-color:rgba(227,201,142,.5);box-shadow:0 0 0 3px rgba(227,201,142,.08),0 0 26px -6px rgba(227,201,142,.45)}
+@media (prefers-reduced-motion:no-preference){.habito.es-siguiente{animation:halo 2.4s ease-in-out infinite}}
+@keyframes halo{50%{box-shadow:0 0 0 5px rgba(227,201,142,.1),0 0 34px -4px rgba(227,201,142,.6)}}
 .habito__marca{display:grid;place-items:center;width:32px;height:32px;flex:none;border-radius:50%;border:1.5px solid rgba(201,164,92,.5);transition:background .3s,border-color .3s}
-.habito__marca svg{width:16px;height:16px;opacity:0;transform:scale(.6);transition:opacity .25s,transform .3s var(--ease)}
+.habito__marca svg{width:16px;height:16px;fill:none;stroke:#22121a;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:scale(.6);transition:opacity .25s,transform .3s var(--ease)}
 .habito[aria-pressed="true"] .habito__marca{background:var(--patina);border-color:var(--patina)}
 .habito[aria-pressed="true"] .habito__marca svg{opacity:1;transform:none}
 .habito__texto{flex:1;display:grid}
@@ -180,27 +199,56 @@ section{position:relative}
 .habito__xp{font-family:var(--display);font-size:.8rem;color:var(--oro);opacity:.75}
 .tablilla__pie{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;max-width:420px;font-size:.95rem;color:var(--hueso-3)}
 .tablilla__pie output{font-family:var(--display);color:var(--oro-claro);font-size:1rem}
-.enlace-boton{background:none;border:0;padding:6px 0;color:var(--oro-claro);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.enlace-boton{background:none;border:0;min-height:44px;padding:0 4px;color:var(--oro-claro);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.premio{width:100%;max-width:420px;display:grid}
+.premio .boton{width:100%}
+@media (prefers-reduced-motion:no-preference){.premio:not([hidden]){animation:asoma .7s var(--ease) both}}
+@keyframes asoma{from{opacity:0;transform:translateY(12px)}}
 
 @media (max-width:860px){
   .hero__rejilla{grid-template-columns:1fr}
   .hero__texto{text-align:center}
   .hero__sub{margin-inline:auto}
-  .hero__acciones,.hero__sellos{justify-content:center}
+  .hero__acciones{justify-content:center}
+  .hero__laurel{width:190vw;top:30%;transform:translate(-50%,-50%)}
+}
+@media (max-width:600px){
+  .hero{padding-top:20px}
+  .hero__sub-largo{display:none}
+  .hero__sub-corto{display:inline}
+  .hero__sub{margin-top:16px}
+  .hero__acciones{margin-top:22px;gap:10px}
+  .hero__acciones > *{width:100%}
+  .cta .boton,.hero__acciones > .boton{width:100%}
 }
 
-/* ============ pilares (vista rápida) ============ */
-.pilares{padding:0 0 clamp(56px,8vw,96px)}
-.pilares__lista{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0;padding:0;list-style:none}
-.pilar{position:relative;display:block;height:100%;padding:24px 22px 22px;border-radius:var(--radio);border:1px solid var(--vena);background:rgba(255,255,255,.02);
-  text-decoration:none;color:var(--hueso-2);transition:border-color .25s,transform .25s var(--ease),background .25s}
-.pilar:hover{border-color:var(--vena-fuerte);transform:translateY(-3px);background:rgba(255,255,255,.035);color:var(--hueso-2)}
-.pilar .numeral{font-size:1.5rem}
-.pilar h3{font-size:1.25rem;margin:8px 0 6px}
-.pilar p{font-size:1rem;line-height:1.45}
-.pilar__flecha{position:absolute;right:18px;top:24px;color:var(--oro);opacity:.6}
-@media (max-width:900px){.pilares__lista{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:480px){.pilares__lista{grid-template-columns:1fr}.pilar{padding:18px 18px}}
+/* ============ res gestae: hechos comprobables ============ */
+.gestae{border-block:1px solid var(--vena);background:linear-gradient(90deg,transparent,rgba(201,164,92,.06),transparent)}
+.gestae .contenedor{display:flex;align-items:center;gap:clamp(16px,3vw,40px);padding:22px 0;flex-wrap:wrap;justify-content:center}
+.gestae__titulo{font-size:.78rem;letter-spacing:.34em;color:var(--oro);text-transform:uppercase}
+.gestae__lista{display:flex;flex-wrap:wrap;justify-content:center;gap:10px clamp(18px,3.4vw,44px);margin:0;padding:0;list-style:none;color:var(--hueso-2);font-size:1rem}
+.gestae__lista li{display:flex;align-items:baseline;gap:8px}
+.gestae__lista b{font:600 1.6rem/1 var(--display);color:var(--oro-claro)}
+.gestae__lista a{display:flex;align-items:baseline;gap:8px;color:var(--hueso-2);text-decoration-color:var(--vena-fuerte)}
+.gestae__lista a:hover{color:var(--oro-claro)}
+.gestae__lista li + li::before{content:"";align-self:center;width:5px;height:5px;transform:rotate(45deg);background:var(--oro);opacity:.6;margin-right:clamp(8px,1.6vw,20px)}
+@media (max-width:600px){
+  .gestae__titulo{width:100%;text-align:center}
+  .gestae__lista{display:grid;grid-template-columns:repeat(2,auto);gap:10px 28px}
+  .gestae__lista li + li::before{display:none}
+  .gestae__lista li:last-child{grid-column:1/-1;justify-self:center}
+}
+
+/* ============ barra fija de instalación (móvil) ============ */
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;align-items:center;justify-content:space-between;gap:12px;
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(28,14,21,.97);border-top:1px solid var(--vena-fuerte);
+  box-shadow:0 -14px 40px -16px rgba(0,0,0,.8);transform:translateY(110%);transition:transform .35s var(--ease),visibility .35s;visibility:hidden}
+.barra.es-visible{transform:none;visibility:visible}
+.barra__marca{display:flex;align-items:center;gap:10px;min-width:0;color:var(--hueso);font-size:.95rem;line-height:1.2}
+.barra__marca img{width:34px;height:34px;border-radius:9px;flex:none}
+.barra__marca small{display:block;color:var(--hueso-3);font-size:.82rem}
+.barra .boton{min-height:46px;padding:0 20px;font-size:1rem;flex:none}
+@media (max-width:860px){.barra{display:flex}}
 
 /* ============ bloques con móvil ============ */
 .bloque{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,88px);align-items:center}
@@ -424,28 +472,27 @@ details.pregunta .respuesta p + p{margin-top:10px}
 
 <!-- ===================== HERO ===================== -->
 <section class="hero vetas" id="inicio" aria-labelledby="titulo">
+  <svg class="hero__laurel" id="laurel-fondo" viewBox="0 0 240 240" aria-hidden="true"></svg>
   <div class="contenedor hero__rejilla">
     <div class="hero__texto">
-      <p class="hero__inscripcion" id="inscripcion" aria-hidden="true">HODIE · MMXXVI</p>
+      <p class="hero__inscripcion"><span id="fecha-romana" aria-hidden="true">AVRELIA · MMXXVI</span><span class="sr" id="fecha-hoy"></span></p>
       <h1 id="titulo"><span class="oro-texto">Cada día,</span> <span class="linea2">una corona de laurel.</span></h1>
-      <p class="hero__sub"><strong>Aurelia</strong> es tu app de hábitos, entreno, comida y peso, inspirada en <strong>Marco Aurelio y los estoicos</strong>. Cumple lo de hoy y la corona se dora hoja a hoja; sé constante y asciende de <strong>Tirón a Emperador</strong>.</p>
+      <p class="hero__sub"><strong>Aurelia</strong> es tu app de hábitos, entreno, comida y peso<span class="hero__sub-largo">, inspirada en <strong>Marco Aurelio y los estoicos</strong>. Cumple lo de hoy y la corona se dora hoja a hoja; sé constante y asciende de <strong>Tirón a Emperador</strong></span><span class="hero__sub-corto"> al modo estoico</span>.</p>
       <div class="hero__acciones">
-        <a class="boton boton--oro" href="#instalar">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>
-          Instalar en el móvil
-        </a>
-        <a class="boton boton--linea" href="#dia">Ver cómo funciona</a>
+        <div class="cta">
+          <a class="boton boton--oro boton--grande" href="/app/">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>
+            Abrir Aurelia
+          </a>
+          <span class="cta__nota">Gratis · se instala desde el navegador</span>
+        </div>
+        <a class="boton boton--linea" href="#instalar">Cómo instalarla</a>
       </div>
-      <ul class="hero__sellos" aria-label="En pocas palabras">
-        <li>Gratis</li>
-        <li>Sin cuentas</li>
-        <li>Tus datos, en tu móvil</li>
-      </ul>
     </div>
 
-    <div class="tablilla" aria-labelledby="t-demo">
+    <div class="tablilla" id="tablilla" aria-labelledby="t-demo">
       <h2 id="t-demo" class="sr">Prueba: marca los hábitos de ejemplo y mira cómo se dora la corona</h2>
-      <figure class="corona" id="corona" aria-live="polite">
+      <figure class="corona" id="corona">
         <svg viewBox="0 0 240 240" aria-hidden="true" id="corona-svg">
           <defs>
             <linearGradient id="oroCorona" x1="0" y1="0" x2="1" y2="1">
@@ -456,32 +503,37 @@ details.pregunta .respuesta p + p{margin-top:10px}
         <figcaption class="corona__centro"><span class="corona__cifra" id="corona-cifra">0</span><span class="corona__de" id="corona-de">de 6 hechos</span></figcaption>
         <span class="corona__sello" aria-hidden="true">DIES PERFECTVS</span>
       </figure>
-      <div class="habitos-demo__titulo"><b>HOY</b><span>Toca para marcar</span></div>
+      <div class="lluvia" id="lluvia" aria-hidden="true"></div>
+      <div class="habitos-demo__titulo"><b>HOY</b><span id="faltan" aria-live="polite">Toca para marcar</span></div>
       <ul class="habitos-demo" id="habitos-demo">
-        <li><button class="habito" type="button" aria-pressed="false"><span class="habito__marca"><svg viewBox="0 0 24 24" fill="none" stroke="#22121a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="habito__texto">Skincare de mañana<small>Rutina · 4 pasos</small></span><span class="habito__xp" aria-hidden="true">+10</span></button></li>
-        <li><button class="habito" type="button" aria-pressed="false"><span class="habito__marca"><svg viewBox="0 0 24 24" fill="none" stroke="#22121a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="habito__texto">Creatina<small>5 g · quedan 42 tomas</small></span><span class="habito__xp" aria-hidden="true">+10</span></button></li>
-        <li><button class="habito" type="button" aria-pressed="false"><span class="habito__marca"><svg viewBox="0 0 24 24" fill="none" stroke="#22121a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="habito__texto">Agua<small>8 vasos</small></span><span class="habito__xp" aria-hidden="true">+10</span></button></li>
-        <li><button class="habito" type="button" aria-pressed="false"><span class="habito__marca"><svg viewBox="0 0 24 24" fill="none" stroke="#22121a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="habito__texto">10.000 pasos<small>Cualquier momento</small></span><span class="habito__xp" aria-hidden="true">+10</span></button></li>
-        <li><button class="habito" type="button" aria-pressed="false"><span class="habito__marca"><svg viewBox="0 0 24 24" fill="none" stroke="#22121a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="habito__texto">Leer<small>Noche</small></span><span class="habito__xp" aria-hidden="true">+10</span></button></li>
-        <li><button class="habito" type="button" aria-pressed="false"><span class="habito__marca"><svg viewBox="0 0 24 24" fill="none" stroke="#22121a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="habito__texto">Skincare de noche<small>Rutina · 3 pasos</small></span><span class="habito__xp" aria-hidden="true">+10</span></button></li>
+        <li><button class="habito" type="button" aria-pressed="false"><span class="habito__marca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="habito__texto">Cuidado de la piel<small>Mañana · 4 pasos</small></span><span class="habito__xp" aria-hidden="true">+10</span></button></li>
+        <li><button class="habito" type="button" aria-pressed="false"><span class="habito__marca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="habito__texto">Creatina<small>5 g · quedan 42 tomas</small></span><span class="habito__xp" aria-hidden="true">+10</span></button></li>
+        <li><button class="habito" type="button" aria-pressed="false"><span class="habito__marca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="habito__texto">Agua<small>8 vasos</small></span><span class="habito__xp" aria-hidden="true">+10</span></button></li>
+        <li><button class="habito" type="button" aria-pressed="false"><span class="habito__marca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="habito__texto">10.000 pasos<small>Cualquier momento</small></span><span class="habito__xp" aria-hidden="true">+10</span></button></li>
+        <li><button class="habito" type="button" aria-pressed="false"><span class="habito__marca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="habito__texto">Leer<small>Noche</small></span><span class="habito__xp" aria-hidden="true">+10</span></button></li>
+        <li><button class="habito" type="button" aria-pressed="false"><span class="habito__marca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="habito__texto">Cuidado de la piel<small>Noche · 3 pasos</small></span><span class="habito__xp" aria-hidden="true">+10</span></button></li>
       </ul>
       <div class="tablilla__pie">
         <span>XP de hoy: <output id="xp-hoy">0</output></span>
         <button class="enlace-boton" type="button" id="reiniciar">Empezar otro día</button>
       </div>
+      <div class="premio" id="premio" hidden>
+        <a class="boton boton--oro" href="/app/">Llévate la corona al móvil</a>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ===================== PILARES ===================== -->
-<section class="pilares" aria-labelledby="t-pilares">
+<!-- ===================== RES GESTAE ===================== -->
+<section class="gestae" aria-labelledby="t-gestae">
   <div class="contenedor">
-    <h2 id="t-pilares" class="sr">Lo que hace Aurelia</h2>
-    <ul class="pilares__lista">
-      <li><a class="pilar aparece" href="#dia"><span class="numeral">I</span><span class="pilar__flecha" aria-hidden="true">→</span><h3>El día</h3><p>Hábitos, rutinas y suplementos. Una corona que dorar cada día.</p></a></li>
-      <li><a class="pilar aparece" href="#entreno"><span class="numeral">II</span><span class="pilar__flecha" aria-hidden="true">→</span><h3>Entreno</h3><p>Planes que rotan, sesión en vivo, progresión y récords.</p></a></li>
-      <li><a class="pilar aparece" href="#comida"><span class="numeral">III</span><span class="pilar__flecha" aria-hidden="true">→</span><h3>Comida</h3><p>Foto del plato analizada por Claude, código de barras y recetario.</p></a></li>
-      <li><a class="pilar aparece" href="#honores"><span class="numeral">IV</span><span class="pilar__flecha" aria-hidden="true">→</span><h3>Gloria</h3><p>Rangos de la legión, cuatro virtudes estoicas y 38 coronas.</p></a></li>
+    <h2 id="t-gestae" class="gestae__titulo">Res gestae</h2>
+    <ul class="gestae__lista">
+      <li><b>887</b> ejercicios</li>
+      <li><b>38</b> coronas</li>
+      <li><b>9</b> rangos</li>
+      <li><b>0</b> cuentas</li>
+      <li><a href="https://github.com/AlonsoVine/aurelia-app"><b>MIT</b> código abierto</a></li>
     </ul>
   </div>
 </section>
@@ -495,7 +547,7 @@ details.pregunta .respuesta p + p{margin-top:10px}
         <h2 class="titulo-seccion" id="t-dia">Lo que toca hoy, <span class="oro-texto">y nada más.</span></h2>
         <p class="entradilla">Abres Aurelia y ves tu día ordenado por la mañana, la tarde y la noche. Cada cosa que haces dora una hoja de la corona. Cuando no queda ninguna, el día está completo.</p>
         <ul class="lista-oro">
-          <li><strong>Rutinas y hábitos</strong> agrupados por momento: «Skincare de mañana» con sus pasos, «Leer» por la noche, lo que sea tuyo.</li>
+          <li><strong>Rutinas y hábitos</strong> agrupados por momento: «Cuidado de la piel» de mañana con sus pasos, «Leer» por la noche, lo que sea tuyo.</li>
           <li><strong>Hábitos con cantidad</strong>: 8 vasos de agua, 10.000 pasos. En días concretos o «3 veces por semana».</li>
           <li><strong>Suplementos con existencias</strong>: cada toma descuenta una y te avisa cuando quedan pocas.</li>
           <li><strong>Racha y semana de lunes a domingo</strong>, con una barra por día que se vuelve verde pátina al completarlo.</li>
@@ -692,10 +744,10 @@ details.pregunta .respuesta p + p{margin-top:10px}
         </ul>
         <p class="nota">Con la app de bolsillo, los avisos llegan mientras la tienes abierta. Los avisos con el móvil bloqueado y la app cerrada son de la versión con servidor. <a href="#instalar">Ver las dos formas</a>.</p>
       </div>
-      <div class="avisos-pila aparece" id="avisos-pila" role="img" aria-label="Ejemplos de avisos de Aurelia: Hoy toca Pierna con el botón Empezar; Creatina, quedan 6 tomas; Antes de dormir, te falta Leer y Skincare de noche; Tu semana, hábitos al 92 por ciento.">
+      <div class="avisos-pila aparece" id="avisos-pila" role="img" aria-label="Ejemplos de avisos de Aurelia: Hoy toca Pierna con el botón Empezar; Creatina, quedan 6 tomas; Antes de dormir, te falta Leer y el cuidado de la piel de noche; Tu semana, hábitos al 92 por ciento.">
         <div class="aviso"><img src="favicon.svg" alt="" width="40" height="40"><div class="aviso__cab"><span>Aurelia</span><span>18:00</span></div><div class="aviso__titulo">Hoy toca Pierna</div><div class="aviso__cuerpo">Fuerza por músculos · día 3 de 3 · unos 60 min.</div><div class="aviso__acciones"><span>Empezar</span><span>Más tarde</span></div></div>
         <div class="aviso"><img src="favicon.svg" alt="" width="40" height="40"><div class="aviso__cab"><span>Aurelia</span><span>09:00</span></div><div class="aviso__titulo">Creatina: quedan 6 tomas</div><div class="aviso__cuerpo">Conviene comprar más pronto.</div></div>
-        <div class="aviso"><img src="favicon.svg" alt="" width="40" height="40"><div class="aviso__cab"><span>Aurelia</span><span>22:30</span></div><div class="aviso__titulo">Antes de dormir</div><div class="aviso__cuerpo">Te falta: Skincare de noche (3 pasos), Leer.
+        <div class="aviso"><img src="favicon.svg" alt="" width="40" height="40"><div class="aviso__cab"><span>Aurelia</span><span>22:30</span></div><div class="aviso__titulo">Antes de dormir</div><div class="aviso__cuerpo">Te falta: Cuidado de la piel (3 pasos), Leer.
 Proteína: te faltan 18 g · quedan 240 kcal.</div></div>
         <div class="aviso"><img src="favicon.svg" alt="" width="40" height="40"><div class="aviso__cab"><span>Aurelia</span><span>dom 20:00</span></div><div class="aviso__titulo">Tu semana</div><div class="aviso__cuerpo">Hábitos: 92 %, 6 días completos.
 Entreno: 3 sesiones, 192 min, 2 récords.</div></div>
@@ -829,7 +881,7 @@ Entreno: 3 sesiones, 192 min, 2 récords.</div></div>
 </section>
 
 <!-- ===================== FINAL ===================== -->
-<section class="final vetas" aria-labelledby="t-final">
+<section class="final vetas" id="final" aria-labelledby="t-final">
   <div class="contenedor aparece">
     <span class="lapida">Hodie</span>
     <h2 class="titulo-seccion" id="t-final">Tu primera hoja <span class="oro-texto">te espera hoy.</span></h2>
@@ -874,6 +926,11 @@ Entreno: 3 sesiones, 192 min, 2 récords.</div></div>
   </div>
 </footer>
 
+<div class="barra" id="barra" inert>
+  <span class="barra__marca"><img src="favicon.svg" alt="" width="34" height="34"><span><b>Aurelia</b><small>Gratis · sin cuentas</small></span></span>
+  <a class="boton boton--oro" href="/app/">Abrir Aurelia</a>
+</div>
+
 <!-- laurel pequeño reutilizable (el de las insignias de la app) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="laurel" viewBox="0 0 48 48"><g id="laurel-dentro"></g></symbol>
@@ -890,11 +947,36 @@ Entreno: 3 sesiones, 192 min, 2 récords.</div></div>
     t.forEach(function (p) { while (n >= p[0]) { s += p[1]; n -= p[0]; } });
     return s;
   }
-  var miles = function (n) { return Number(n).toLocaleString("es-ES"); };
+  /* Separador de miles a la española también con cuatro cifras: 2.500 */
+  var miles = function (n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, "."); };
 
-  /* Inscripción del día, como en una lápida: HODIE · XVII · XII · MMXXVI */
-  var hoy = new Date();
-  document.getElementById("inscripcion").textContent = "HODIE · " + romano(hoy.getDate()) + " · " + romano(hoy.getMonth() + 1) + " · " + romano(hoy.getFullYear());
+  /* ---------- La fecha de hoy al modo romano: kalendas, nonas e idus ---------- */
+  (function () {
+    var MESES = ["IAN.","FEB.","MART.","APR.","MAI.","IVN.","IVL.","AVG.","SEPT.","OCT.","NOV.","DEC."];
+    var NOMBRES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+    var d = new Date(), dia = d.getDate(), m = d.getMonth(), a = d.getFullYear();
+    var largo = [2, 4, 6, 9].indexOf(m) >= 0;            /* marzo, mayo, julio y octubre */
+    var nonas = largo ? 7 : 5, idus = largo ? 15 : 13;
+    var bisiesto = (a % 4 === 0 && a % 100 !== 0) || a % 400 === 0;
+    var finMes = new Date(a, m + 1, 0).getDate();
+    function ante(n, hito) { return n === 1 ? hito : n === 2 ? "PRID. " + hito : "A. D. " + romano(n) + " " + hito; }
+    var txt;
+    if (dia === 1) txt = "KAL. " + MESES[m];
+    else if (dia <= nonas) txt = ante(nonas - dia + 1, "NON. " + MESES[m]);
+    else if (dia <= idus) txt = ante(idus - dia + 1, "ID. " + MESES[m]);
+    else {
+      var sig = MESES[(m + 1) % 12], base = finMes;
+      if (m === 1 && bisiesto) {                         /* el 24 de febrero se repite: «bis VI» */
+        if (dia === 24) txt = "A. D. BIS VI KAL. " + sig;
+        base = dia >= 25 ? 29 : 28;
+      }
+      txt = txt || ante(base - dia + 2, "KAL. " + sig);
+    }
+    var fr = document.getElementById("fecha-romana");
+    fr.textContent = txt + " " + romano(a);
+    fr.title = "Hoy, " + dia + " de " + NOMBRES[m] + " de " + a + ", contado al modo romano";
+    document.getElementById("fecha-hoy").textContent = "Hoy, " + dia + " de " + NOMBRES[m];
+  })();
 
   /* ---------- Laurel pequeño (mismo dibujo que las insignias de la app) ---------- */
   (function () {
@@ -923,11 +1005,14 @@ Entreno: 3 sesiones, 192 min, 2 récords.</div></div>
   svg.appendChild(el("path", { d: tallo(1), "class": "corona__tallo" }));
   svg.appendChild(el("path", { d: tallo(-1), "class": "corona__tallo" }));
   var porLado = 11, hojas = [];
-  for (var i = 0; i < porLado * 2; i++) {
+  function hojaEn(i) {
     var s = i % 2 === 0 ? 1 : -1, k = Math.floor(i / 2), t = k / (porLado - 1);
     var ang = 90 + s * (16 + t * 138), fuera = k % 2 === 0 ? 1 : -1, r = R + fuera * 1.5;
     var x = C + r * Math.cos(rad(ang)), y = C + r * Math.sin(rad(ang)), giro = ang + s * 90 + s * fuera * -44;
-    var h = el("g", { "class": "corona__hoja", transform: "translate(" + x.toFixed(1) + " " + y.toFixed(1) + ") rotate(" + giro.toFixed(1) + ") scale(" + (1 - t * .3).toFixed(2) + ")" });
+    return el("g", { transform: "translate(" + x.toFixed(1) + " " + y.toFixed(1) + ") rotate(" + giro.toFixed(1) + ") scale(" + (1 - t * .3).toFixed(2) + ")" });
+  }
+  for (var i = 0; i < porLado * 2; i++) {
+    var h = hojaEn(i); h.setAttribute("class", "corona__hoja");
     h.style.transitionDelay = ((i % 8) * 40) + "ms";
     h.appendChild(el("path", { d: HOJA }));
     h.appendChild(el("path", { d: NERVIO, "class": "corona__nervio" }));
@@ -939,26 +1024,79 @@ Entreno: 3 sesiones, 192 min, 2 récords.</div></div>
   lazo.appendChild(el("circle", { r: "3.2" }));
   svg.appendChild(lazo);
 
+  /* El laurel gigante del fondo del hero: la misma corona, solo en trazo */
+  (function () {
+    var f = document.getElementById("laurel-fondo");
+    f.appendChild(el("path", { d: tallo(1) })); f.appendChild(el("path", { d: tallo(-1) }));
+    for (var i = 0; i < porLado * 2; i++) { var g = hojaEn(i); g.appendChild(el("path", { d: HOJA })); g.appendChild(el("path", { d: NERVIO })); f.appendChild(g); }
+  })();
+
   var botones = [].slice.call(document.querySelectorAll("#habitos-demo .habito"));
   var corona = document.getElementById("corona"), cifra = document.getElementById("corona-cifra"), de = document.getElementById("corona-de"), xpHoy = document.getElementById("xp-hoy");
+  var faltan = document.getElementById("faltan"), premio = document.getElementById("premio"), lluvia = document.getElementById("lluvia");
+  var estabaCompleto = false, alCambiar = [];
+  var demo = { hechos: 0, total: botones.length, xp: 0, completo: false };
+  function llover() {
+    if (reducido) return;
+    lluvia.textContent = "";
+    for (var i = 0; i < 11; i++) {
+      var s = el("svg", { viewBox: "-2 -12 40 24" }), h = el("path", { d: HOJA, fill: "url(#oroCorona)", stroke: "rgba(240,216,156,.8)", "stroke-width": "1" });
+      s.appendChild(h); s.appendChild(el("path", { d: NERVIO, fill: "none", stroke: "rgba(90,62,22,.55)", "stroke-width": ".8" }));
+      var r = function (a, b) { return a + Math.random() * (b - a); };
+      s.style.left = r(4, 92) + "%";
+      s.style.width = s.style.height = r(18, 30) + "px";
+      s.style.setProperty("--d", r(2.2, 3.4).toFixed(2) + "s");
+      s.style.setProperty("--r", r(0, .6).toFixed(2) + "s");
+      s.style.setProperty("--x1", r(-40, 40).toFixed(0) + "px");
+      s.style.setProperty("--x2", r(-60, 60).toFixed(0) + "px");
+      s.style.setProperty("--g0", r(0, 360).toFixed(0) + "deg");
+      s.style.setProperty("--g1", r(120, 300).toFixed(0) + "deg");
+      s.style.setProperty("--g2", r(300, 560).toFixed(0) + "deg");
+      lluvia.appendChild(s);
+    }
+    setTimeout(function () { lluvia.textContent = ""; }, 4400);
+  }
   function pintar() {
     var hechos = botones.filter(function (b) { return b.getAttribute("aria-pressed") === "true"; }).length, total = botones.length;
     var doradas = Math.round(hechos / total * hojas.length);
     hojas.forEach(function (h, i) { h.classList.toggle("es-dorada", i < doradas); });
-    var completo = hechos === total;
+    var completo = hechos === total, resto = total - hechos;
     cifra.textContent = hechos;
     de.textContent = completo ? "Día completo" : "de " + total + " hechos";
     corona.classList.toggle("es-completa", completo);
-    xpHoy.textContent = hechos * 10 + (completo ? 25 : 0);
+    demo.hechos = hechos; demo.completo = completo; demo.xp = hechos * 10 + (completo ? 25 : 0);
+    xpHoy.textContent = demo.xp;
+    var primero = null;
+    botones.forEach(function (b) { var si = !primero && b.getAttribute("aria-pressed") !== "true"; if (si) primero = b; b.classList.toggle("es-siguiente", si); });
+    faltan.textContent = completo ? "Corona ganada" : resto === total ? "Toca para marcar" : "Te falta" + (resto === 1 ? " 1" : "n " + resto) + " para la corona";
+    faltan.classList.toggle("es-listo", completo);
+    premio.hidden = !completo;
+    if (completo && !estabaCompleto) llover();
+    estabaCompleto = completo;
+    alCambiar.forEach(function (f) { f(demo); });
   }
   botones.forEach(function (b) { b.addEventListener("click", function () { parado = true; b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true"); pintar(); }); });
   document.getElementById("reiniciar").addEventListener("click", function () { parado = true; botones.forEach(function (b) { b.setAttribute("aria-pressed", "false"); }); pintar(); });
-  pintar();
   /* Un pequeño anticipo: se marcan solos los dos primeros, como en una mañana cualquiera. */
   var parado = false;
+  pintar();
   if (!reducido) {
     [900, 1700].forEach(function (ms, i) { setTimeout(function () { if (parado) return; botones[i].setAttribute("aria-pressed", "true"); pintar(); }, ms); });
   } else { botones[0].setAttribute("aria-pressed", "true"); botones[1].setAttribute("aria-pressed", "true"); pintar(); }
+
+  /* ---------- Barra fija de instalación en el móvil: tras el hero y fuera de «Instalar» ---------- */
+  (function () {
+    var barra = document.getElementById("barra");
+    if (!("IntersectionObserver" in window)) return;
+    var dentro = {};
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { dentro[e.target.id] = e.isIntersecting; });
+      var ver = dentro.inicio === false && !dentro.instalar && !dentro.final;
+      barra.classList.toggle("es-visible", ver);
+      if (ver) barra.removeAttribute("inert"); else barra.setAttribute("inert", "");
+    });
+    ["inicio", "instalar", "final"].forEach(function (id) { var n = document.getElementById(id); if (n) io.observe(n); });
+  })();
 
   /* ---------- La columna de rangos (Tirón → Emperador) ---------- */
   var RANGOS = [["Tirón",0],["Legionario",300],["Decurión",1000],["Centurión",2500],["Tribuno",5000],["Legado",9000],["Cónsul",15000],["César",24000],["Emperador",36000]];
