@@ -98,6 +98,7 @@ section{position:relative}
 .lapida::before,.lapida::after{content:"";width:28px;height:1px;background:linear-gradient(90deg,transparent,var(--oro))}
 .lapida::after{background:linear-gradient(90deg,var(--oro),transparent)}
 .titulo-seccion{font-size:clamp(2rem,4.4vw,3.3rem);margin-top:14px}
+.titulo-sub{font-size:clamp(1.7rem,3.4vw,2.5rem)}
 .oro-texto{background:var(--oro-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .entradilla{font-size:clamp(1.08rem,1.6vw,1.25rem);color:var(--hueso-2);max-width:62ch;margin-top:18px}
 .cabeza-seccion{max-width:760px}
@@ -283,62 +284,104 @@ section{position:relative}
 
 /* ============ cursus honorum: la columna de rangos ============ */
 .honores{background:linear-gradient(180deg,var(--porfido),#1c0e15 50%,var(--porfido))}
-.honores__rejilla{display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:clamp(32px,6vw,90px);align-items:center;margin-top:56px}
-.columna{position:relative;display:grid;justify-items:center;margin:0 auto;width:100%;max-width:360px}
-.columna__capitel{width:calc(70% * 300 / 216);height:auto;color:var(--oro);display:block} /* su base, 216 de 300, mide lo mismo que el fuste */
-.columna__fuste{display:flex;flex-direction:column-reverse;width:70%;margin:0;padding:0;list-style:none;position:relative}
+.honores__rejilla{display:grid;grid-template-columns:minmax(280px,400px) 1fr;gap:clamp(32px,6vw,90px);align-items:center;margin-top:56px}
+.columna{--ancho:70%;--entasis:.04;position:relative;display:grid;justify-items:center;margin:0 auto;width:100%;max-width:380px}
+/* El capitel encaja con el fuste ARRIBA, donde el éntasis lo ha estrechado: su base (216 de 300) = ancho × (1 − 2 × éntasis) */
+.columna__capitel{width:calc(var(--ancho) * (1 - 2 * var(--entasis)) * 300 / 216);height:auto;color:var(--oro);display:block;margin-bottom:-1px;position:relative;z-index:1}
+/* La basa ática arranca con el ancho del fuste abajo (el toro superior, 216 de 300) */
+.columna__basa{width:calc(var(--ancho) * 300 / 216);height:auto;display:block;color:var(--oro);margin-top:-1px}
+.columna__fuste{position:relative;width:var(--ancho);
+  /* éntasis: recto el tercio de abajo y estrechándose en curva suave hasta el 4 % por lado arriba */
+  clip-path:polygon(0 100%,0 66.7%,.66% 50%,1.62% 33.3%,2.75% 16.7%,4% 0,96% 0,97.25% 16.7%,98.38% 33.3%,99.34% 50%,100% 66.7%,100% 100%)}
 /* Un solo fuste cilíndrico: luz suave desde la izquierda y estrías anchas y difuminadas sobre todos los tambores */
-.columna__fuste::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(ellipse 60% 120% at 50% 50%,rgba(0,0,0,0) 40%,rgba(0,0,0,.08) 100%) ,linear-gradient(90deg,rgba(0,0,0,.42),rgba(0,0,0,.12) 18%,rgba(255,240,210,.07) 38%,rgba(0,0,0,0) 55%,rgba(0,0,0,.18) 78%,rgba(0,0,0,.5)),repeating-linear-gradient(90deg,rgba(0,0,0,.1) 0,rgba(255,255,255,.035) 50%,rgba(0,0,0,.1) 100%) 0 0/calc(100% / 7) 100%}
-.tambor{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;height:46px;padding:0 16px;
-  border-left:1px solid rgba(227,201,142,.12);border-right:1px solid rgba(227,201,142,.12);border-top:1px solid rgba(0,0,0,.35);
-  background:#38212d;
-  color:var(--hueso-3);font-size:.95rem;transition:background .5s,color .4s}
-.tambor__nombre{font-family:var(--display);font-weight:600;letter-spacing:.06em;font-size:1rem}
+.columna__fuste::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;background:radial-gradient(ellipse 60% 120% at 50% 50%,rgba(0,0,0,0) 40%,rgba(0,0,0,.08) 100%) ,linear-gradient(90deg,rgba(0,0,0,.42),rgba(0,0,0,.12) 18%,rgba(255,240,210,.07) 38%,rgba(0,0,0,0) 55%,rgba(0,0,0,.18) 78%,rgba(0,0,0,.5)),repeating-linear-gradient(90deg,rgba(0,0,0,.1) 0,rgba(255,255,255,.035) 50%,rgba(0,0,0,.1) 100%) 0 0/calc(100% / 7) 100%}
+.columna__tambores{display:flex;flex-direction:column-reverse;margin:0;padding:0;list-style:none;background:#38212d}
+.tambor{display:flex;align-items:center;justify-content:space-between;gap:10px;height:46px;padding:0 9%;border-top:1px solid rgba(0,0,0,.35);color:var(--hueso-3);font-size:.95rem}
+.tambor__nombre{font-family:var(--display);font-weight:600;letter-spacing:.06em;font-size:1rem;white-space:nowrap}
 .tambor__xp{font-variant-numeric:tabular-nums;font-size:.88rem}
-.tambor.es-alcanzado{color:#3a2616;background:#d4b475}
-.tambor.es-actual{box-shadow:0 0 0 2px var(--oro-alto),0 0 28px rgba(240,216,156,.45);z-index:1}
-.tambor.es-actual::after{content:"Tu rango";position:absolute;left:calc(100% + 14px);top:50%;transform:translateY(-50%);white-space:nowrap;font-family:var(--display);font-size:.72rem;letter-spacing:.2em;color:var(--oro-claro)}
-.columna__basa{width:84%;height:18px;margin-top:0;background:linear-gradient(180deg,#4a2a3b,#2a1620);border-radius:2px;box-shadow:0 1px 0 rgba(227,201,142,.18) inset}
-.columna__basa + .columna__basa{width:96%;height:14px}
-.mando{display:grid;gap:14px;padding:24px;border-radius:var(--radio);border:1px solid var(--vena);background:rgba(255,255,255,.025)}
+/* el oro fundido: sube de forma continua con la experiencia */
+.columna__oro{position:absolute;left:0;right:0;bottom:0;height:var(--nivel,0px);overflow:hidden;z-index:2;
+  background:linear-gradient(180deg,#f0d89c 0,#d9b874 10px,#c9a45c 45%,#a88443);box-shadow:inset 0 2px 0 #fff4d6}
+.columna__oro::before{content:"";position:absolute;left:-10%;right:-10%;top:-6px;height:14px;z-index:1;pointer-events:none;
+  background:radial-gradient(50% 50% at 50% 50%,rgba(255,246,220,.95),rgba(255,236,190,0) 70%);filter:blur(1px)}
+.columna__oro .columna__tambores{position:absolute;left:0;right:0;bottom:0;background:none}
+.columna__oro .tambor{color:#3a2616;border-top-color:rgba(90,62,22,.35)}
+@media (prefers-reduced-motion:no-preference){
+  .columna__oro{background-size:100% 100%,100% 100%}
+  .columna__oro::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,248,225,.22) 45%,transparent 60%) 0 0/250% 100%;animation:brillo 4.5s ease-in-out infinite;pointer-events:none}
+}
+@keyframes brillo{0%{background-position:120% 0}60%,100%{background-position:-60% 0}}
+/* la cinta atada al tambor del rango actual */
+.columna__cinta{position:absolute;left:0;top:0;height:46px;z-index:4;pointer-events:none;transition:transform .45s var(--ease),width .45s var(--ease)}
+.columna__cinta.sin-transicion{transition:none}
+.cinta__banda{position:absolute;left:-3px;right:-3px;bottom:2px;height:9px;border-radius:2px;
+  background:linear-gradient(180deg,#b84a5c,#7a1f33 60%,#5a1424);box-shadow:0 0 0 1px rgba(240,216,156,.75),0 3px 8px rgba(0,0,0,.45)}
+.cinta__lazo{position:absolute;right:-26px;bottom:-22px;width:36px;height:44px;overflow:visible}
+.cinta__etiqueta{position:absolute;right:calc(100% + 12px);bottom:-2px;display:grid;justify-items:end;font-family:var(--display);font-weight:700;font-size:.66rem;line-height:1.25;letter-spacing:.18em;color:var(--oro-claro);white-space:nowrap}
+.cinta__etiqueta::after{content:"";width:100%;min-width:24px;height:1px;margin-top:3px;background:linear-gradient(90deg,transparent,var(--oro))}
+.mando{display:grid;gap:12px;padding:24px;border-radius:var(--radio);border:1px solid var(--vena);background:rgba(255,255,255,.025)}
 .mando label{font-size:1rem;color:var(--hueso-2)}
-.mando__xp{font-family:var(--display);font-size:clamp(2rem,4vw,2.6rem);color:var(--oro-claro);line-height:1}
+.mando__xp{font-family:var(--display);font-size:clamp(2rem,4vw,2.6rem);color:var(--oro-claro);line-height:1;font-variant-numeric:tabular-nums}
 .mando__rango{font-size:1.08rem;color:var(--hueso)}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:32px;background:transparent;cursor:pointer}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;cursor:pointer}
 input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--oro) var(--p,30%),rgba(255,255,255,.1) var(--p,30%))}
 input[type=range]::-moz-range-track{height:6px;border-radius:6px;background:rgba(255,255,255,.1)}
 input[type=range]::-moz-range-progress{height:6px;border-radius:6px;background:var(--oro)}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-10px;border-radius:50%;background:var(--oro-grad);border:2px solid #2a1620;box-shadow:0 0 0 1px var(--oro)}
-input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#e3c98e;border:2px solid #2a1620}
-.xp-tabla{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:26px 0 0;padding:0;list-style:none}
-.xp-tabla li{padding:14px 14px 12px;border-radius:var(--radio-s);background:rgba(255,255,255,.03);border:1px solid rgba(227,201,142,.08);font-size:.95rem;line-height:1.3}
-.xp-tabla b{display:block;font-family:var(--display);font-size:1.2rem;color:var(--oro-claro);font-weight:600;margin-bottom:2px}
-@media (max-width:900px){
-  .honores__rejilla{grid-template-columns:1fr}
-  .tambor.es-actual::after{display:none}
-}
-@media (max-width:520px){.xp-tabla{grid-template-columns:repeat(2,1fr)}}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-11px;border-radius:50%;background:var(--oro-grad);border:2px solid #2a1620;box-shadow:0 0 0 1px var(--oro)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#e3c98e;border:2px solid #2a1620}
+/* el ritmo: une la demo del hero con la columna */
+.ritmo{margin-top:14px;padding:20px 22px;border-radius:var(--radio);border:1px solid rgba(134,181,162,.35);background:linear-gradient(135deg,rgba(134,181,162,.1),rgba(134,181,162,.02))}
+.ritmo__titulo{font-family:var(--display);font-size:.76rem;letter-spacing:.28em;color:var(--patina);font-weight:600}
+.ritmo p{margin-top:8px;color:var(--hueso);font-size:1.06rem;line-height:1.5}
+.ritmo p b{color:var(--oro-claro)}
+.ritmo small{display:block;margin-top:6px;color:var(--hueso-3);font-size:.9rem}
+.ritmo .enlace-boton{color:var(--patina);margin-top:2px}
+/* el edicto de la experiencia: una lápida con puntos guía */
+.edicto{position:relative;margin-top:14px;padding:26px clamp(20px,3vw,30px) 22px;border-radius:6px;
+  background:linear-gradient(180deg,#3a2130,#2c1822);border:1px solid rgba(201,164,92,.45);box-shadow:inset 0 0 0 5px #2a1620,inset 0 0 0 6px rgba(201,164,92,.25),0 20px 50px -30px rgba(0,0,0,.9)}
+.edicto__titulo{text-align:center;font-size:1rem;letter-spacing:.3em;color:var(--oro-claro);font-weight:700}
+.edicto__titulo small{display:block;margin-top:4px;font-family:var(--texto);font-size:.86rem;letter-spacing:.04em;color:var(--hueso-3);font-weight:400}
+.edicto__lista{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+.edicto__lista li{display:flex;align-items:baseline;gap:8px;font-size:.98rem;color:var(--hueso-2)}
+.edicto__lista li::after{content:"";order:1;flex:1;min-width:16px;border-bottom:2px dotted rgba(227,201,142,.3);transform:translateY(-4px)}
+.edicto__lista b{order:2;font:600 1.12rem/1 var(--display);color:var(--oro-claro);font-variant-numeric:tabular-nums;min-width:3.2ch;text-align:right}
+.edicto__pie{margin-top:14px;padding-top:12px;border-top:1px solid rgba(227,201,142,.12);font-size:.92rem;color:var(--hueso-3);text-align:center}
+@media (max-width:900px){.honores__rejilla{grid-template-columns:1fr}}
+@media (max-width:520px){.columna{--ancho:64%}.cinta__etiqueta{right:calc(100% + 7px);font-size:.6rem;letter-spacing:.12em}.tambor__nombre{font-size:.92rem}.tambor{font-size:.86rem;padding:0 7%}}
 
-/* virtudes */
-.virtudes{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:72px 0 0;padding:0;list-style:none}
-.virtud{--c:var(--oro);position:relative;padding:22px 20px;border-radius:var(--radio);background:rgba(255,255,255,.025);border:1px solid var(--vena);border-top:2px solid var(--c)}
-.virtud .numeral{color:var(--c);font-size:1.7rem}
-.virtud h3{font-size:1.2rem;margin:6px 0 6px;font-family:var(--texto);font-weight:700;letter-spacing:0}
-.virtud p{font-size:.98rem;line-height:1.45}
-.virtud--fortaleza{--c:var(--rosa)} .virtud--templanza{--c:var(--patina)} .virtud--sabiduria{--c:var(--lila)}
-@media (max-width:900px){.virtudes{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:460px){.virtudes{grid-template-columns:1fr}}
+/* virtudes: el clipeus virtutis */
+.clipeo{display:grid;grid-template-columns:minmax(240px,360px) 1fr;gap:clamp(28px,5vw,72px);align-items:center;margin-top:clamp(80px,10vw,130px)}
+.clipeo__escudo{width:100%;height:auto;overflow:visible}
+.clipeo__arco{fill:none;stroke-width:20;stroke-linecap:butt;opacity:.32;cursor:pointer;transition:opacity .3s,stroke-width .3s}
+.clipeo__arco.es-activo{opacity:1;stroke-width:24}
+.clipeo__virtudes{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:22px 0 0;padding:0;list-style:none}
+.virtud-b{--c:var(--oro);display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px 16px;border-radius:14px;border:1px solid var(--vena);background:rgba(255,255,255,.02);
+  color:var(--hueso);font:700 1.06rem/1.2 var(--texto);text-align:left;cursor:pointer;transition:border-color .25s,background .25s}
+.virtud-b .numeral{color:var(--c);font-size:1.2rem;min-width:2.2ch}
+.virtud-b:hover{border-color:var(--c)}
+.virtud-b[aria-pressed="true"]{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);box-shadow:inset 3px 0 0 var(--c)}
+.virtud-b--fortaleza{--c:var(--rosa)} .virtud-b--templanza{--c:var(--patina)} .virtud-b--sabiduria{--c:var(--lila)}
+.clipeo__texto{margin-top:18px;min-height:3.2em;font-size:1.1rem;color:var(--hueso)}
+.clipeo__texto b{color:var(--c,var(--oro-claro))}
+@media (max-width:860px){.clipeo{grid-template-columns:1fr}.clipeo__escudo{max-width:280px;margin:0 auto}}
+@media (max-width:420px){.clipeo__virtudes{grid-template-columns:1fr}}
 
-/* coronas */
-.coronas{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin:28px 0 0;padding:0;list-style:none}
-.corona-logro{display:grid;justify-items:center;gap:4px;text-align:center;padding:18px 12px 16px;border-radius:16px;border:1px solid rgba(201,164,92,.38);
-  background:radial-gradient(100% 100% at 50% 0%,rgba(201,164,92,.13),transparent 70%)}
-.corona-logro svg{width:40px;height:40px;color:var(--oro);filter:drop-shadow(0 0 8px rgba(227,201,142,.35));margin-bottom:4px}
-.corona-logro b{color:var(--oro-claro);font-size:1rem;line-height:1.2}
-.corona-logro span{font-size:.88rem;line-height:1.3;color:var(--hueso-3)}
-.corona-logro.es-lejana{border-style:dashed;border-color:rgba(227,201,142,.2);background:none}
-.corona-logro.es-lejana svg{color:rgba(201,164,92,.45);filter:none}
-.corona-logro.es-lejana b{color:var(--hueso-2)}
+/* coronas: friso horizontal de medallones */
+.coronas-cab{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-top:clamp(80px,10vw,130px);flex-wrap:wrap}
+.friso__flechas{display:flex;gap:8px}
+.friso__flechas button{width:48px;height:48px;border-radius:50%;border:1px solid var(--vena-fuerte);background:rgba(255,255,255,.03);color:var(--oro-claro);font:600 1.3rem/1 var(--display);cursor:pointer}
+.friso__flechas button:hover{border-color:var(--oro)}
+.friso__flechas button:disabled{opacity:.35;cursor:default}
+.coronas{position:relative;display:flex;gap:clamp(14px,2vw,24px);margin:28px 0 0;padding:8px 4px 18px;list-style:none;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:rgba(201,164,92,.4) transparent;
+  -webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);border-radius:8px}
+.coronas.al-final{-webkit-mask-image:none;mask-image:none}
+.corona-logro{flex:none;width:clamp(150px,40vw,190px);display:grid;justify-items:center;align-content:start;gap:6px;text-align:center;scroll-snap-align:start}
+.corona-logro__medallon{display:grid;place-items:center;width:clamp(116px,30vw,148px);aspect-ratio:1;border-radius:50%;margin-bottom:8px;
+  background:radial-gradient(circle at 35% 30%,#4f2e3f,#2a1620 70%);box-shadow:inset 0 0 0 2px rgba(201,164,92,.55),inset 0 0 0 7px #23121a,inset 0 0 0 8px rgba(201,164,92,.22),0 18px 40px -20px rgba(0,0,0,.9)}
+.corona-logro svg{width:66%;height:66%;color:var(--oro);filter:drop-shadow(0 0 10px rgba(227,201,142,.3))}
+.corona-logro b{font-family:var(--display);font-weight:600;color:var(--oro-claro);font-size:1rem;line-height:1.2;letter-spacing:.02em}
+.corona-logro span{font-size:.9rem;line-height:1.3;color:var(--hueso-3)}
+@media (max-width:860px){.friso__flechas{display:none}}
 
 /* ============ cita ============ */
 .cita{padding:clamp(80px,11vw,140px) 0;text-align:center;overflow:hidden}
@@ -567,13 +610,13 @@ details.pregunta .respuesta p + p{margin-top:10px}
 <section class="seccion honores" id="honores" aria-labelledby="t-honores">
   <div class="contenedor">
     <div class="cabeza-seccion centro aparece">
-      <span class="lapida">IV · Cursus honorum</span>
+      <span class="lapida">II · Cursus honorum</span>
       <h2 class="titulo-seccion" id="t-honores">De <span class="oro-texto">Tirón</span> a <span class="oro-texto">Emperador</span>.</h2>
       <p class="entradilla">Todo lo que haces suma experiencia. Con la experiencia subes de rango, como en la carrera de honores de Roma: nueve escalones, del recluta recién alistado al que lo gobierna todo.</p>
     </div>
 
     <div class="honores__rejilla">
-      <div class="columna aparece" aria-hidden="true">
+      <div class="columna aparece" id="columna" aria-hidden="true">
         <svg class="columna__capitel" viewBox="0 0 300 70" fill="none">
           <path d="M6 8h288" stroke="currentColor" stroke-width="2"/>
           <path d="M1 14h298v10H1z" fill="#3a2130" stroke="currentColor" stroke-width="1.5"/>
@@ -582,54 +625,92 @@ details.pregunta .respuesta p + p{margin-top:10px}
           <path d="M60 40h180M64 50h172" stroke="currentColor" stroke-opacity=".5"/>
           <path d="M42 62h216v8H42z" fill="#4a2a3b" stroke="currentColor" stroke-width="1"/>
         </svg>
-        <ol class="columna__fuste" id="fuste"></ol>
-        <div class="columna__basa"></div>
-        <div class="columna__basa"></div>
+        <div class="columna__fuste" id="fuste">
+          <ol class="columna__tambores" id="tambores"></ol>
+          <div class="columna__oro" id="oro"><ol class="columna__tambores" id="tambores-oro"></ol></div>
+        </div>
+        <!-- basa ática: toro, escocia y toro sobre el plinto -->
+        <svg class="columna__basa" viewBox="0 0 300 58" fill="none">
+          <defs>
+            <linearGradient id="toro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c1822"/><stop offset=".42" stop-color="#5c3849"/><stop offset="1" stop-color="#24131c"/></linearGradient>
+            <linearGradient id="escocia" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#140a0f"/><stop offset="1" stop-color="#3a2130"/></linearGradient>
+          </defs>
+          <rect x="35" y="1" width="230" height="11" rx="5.5" fill="url(#toro)" stroke="currentColor" stroke-width="1.1"/>
+          <path d="M44 12h212v2H44z" fill="#4a2a3b" stroke="currentColor" stroke-opacity=".5" stroke-width=".8"/>
+          <path d="M46 14h208c-9 3-9 8 3 11H43c12-3 12-8 3-11z" fill="url(#escocia)" stroke="currentColor" stroke-opacity=".7" stroke-width=".9"/>
+          <path d="M40 25h220v2H40z" fill="#4a2a3b" stroke="currentColor" stroke-opacity=".5" stroke-width=".8"/>
+          <rect x="25" y="27" width="250" height="13" rx="6.5" fill="url(#toro)" stroke="currentColor" stroke-width="1.1"/>
+          <path d="M11 41h278v16H11z" fill="#2c1822" stroke="currentColor" stroke-width="1.2"/>
+          <path d="M11 44.5h278" stroke="currentColor" stroke-opacity=".25"/>
+        </svg>
+        <div class="columna__cinta" id="cinta">
+          <span class="cinta__banda"></span>
+          <svg class="cinta__lazo" viewBox="0 0 36 44">
+            <path d="M3 22c8-9 16-9 15-1-1 6-9 6-15 1zM18 21c7-7 15-4 13 2-2 5-9 3-13-2z" fill="#8f2c3f" stroke="#f0d89c" stroke-width=".9"/>
+            <path d="M16 23c1 7-1 13 3 20l4-3c-4-5-2-11-3-17M20 22c5 5 6 11 13 15l1-4c-6-3-8-8-12-12" fill="#7a1f33" stroke="#f0d89c" stroke-width=".8"/>
+            <circle cx="17.5" cy="21.5" r="3.4" fill="#a63a4d" stroke="#f0d89c" stroke-width=".9"/>
+          </svg>
+          <span class="cinta__etiqueta"><span>TU</span><span>RANGO</span></span>
+        </div>
       </div>
 
       <div class="aparece">
         <div class="mando">
           <label for="xp">Mueve tu experiencia y mira hasta dónde llegas</label>
           <div><span class="mando__xp" id="xp-cifra">2.500 XP</span></div>
-          <input type="range" id="xp" min="0" max="40000" step="50" value="2500" aria-describedby="xp-rango">
+          <input type="range" id="xp" min="0" max="40000" step="50" value="2500" aria-valuetext="2.500 XP, Centurión" aria-describedby="xp-rango">
           <p class="mando__rango" id="xp-rango" aria-live="polite">Centurión IV</p>
         </div>
-        <h3 class="sr">Cuánta experiencia da cada cosa</h3>
-        <ul class="xp-tabla">
-          <li><b>+10</b>cada hábito cumplido</li>
-          <li><b>+25</b>cada día completo</li>
-          <li><b>+50</b>cada sesión de entreno</li>
-          <li><b>+30</b>cada récord personal</li>
-          <li><b>+15</b>cada día de dominadas</li>
-          <li><b>+15</b>día de comida apuntada</li>
-          <li><b>+15</b>día cerca de tus calorías</li>
-          <li><b>+10</b>cada pesada</li>
-          <li><b>+100</b>cada meta cumplida</li>
+        <div class="ritmo" id="ritmo">
+          <span class="ritmo__titulo">TU RITMO</span>
+          <p id="ritmo-texto" aria-live="polite">Marca hábitos en la tablilla de arriba y te digo en cuántos días ascenderías.</p>
+          <small>Solo con esos hábitos. Entrenar, apuntar la comida o pesarte suma más.</small>
+          <button class="enlace-boton" type="button" id="ritmo-ver" hidden>Llévalo a la columna: un mes así</button>
+        </div>
+        <div class="edicto">
+          <h3 class="edicto__titulo">EDICTVM<small>Edicto de la experiencia</small></h3>
+          <ul class="edicto__lista">
+            <li><span>Cada hábito cumplido</span><b>+10</b></li>
+            <li><span>Cada día completo</span><b>+25</b></li>
+            <li><span>Cada sesión de entreno</span><b>+50</b></li>
+            <li><span>Cada récord personal</span><b>+30</b></li>
+            <li><span>Cada día de dominadas</span><b>+15</b></li>
+            <li><span>Cada día con la comida apuntada</span><b>+15</b></li>
+            <li><span>Cada día cerca de tus calorías</span><b>+15</b></li>
+            <li><span>Cada pesada</span><b>+10</b></li>
+            <li><span>Cada meta cumplida</span><b>+100</b></li>
+          </ul>
+          <p class="edicto__pie">Y tu mejor racha de días completos suma 5 XP por día a la Sabiduría.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="clipeo">
+      <svg class="clipeo__escudo" id="clipeo" viewBox="0 0 220 220" aria-hidden="true"></svg>
+      <div class="aparece">
+        <h3 class="titulo-seccion titulo-sub" id="t-virtudes">Cuatro virtudes, <span class="oro-texto">un escudo.</span></h3>
+        <p class="entradilla">Como el <span lang="la">clipeus virtutis</span> que el Senado dio a Augusto. Cada cosa que haces alimenta una virtud, y cada virtud tiene su nivel en números romanos: el X llega a los 4.000 XP.</p>
+        <ul class="clipeo__virtudes" aria-labelledby="t-virtudes">
+          <li><button class="virtud-b" type="button" aria-pressed="true" data-texto="crece con tus hábitos y rutinas, y con cada día completo."><span class="numeral" aria-hidden="true">I</span>Disciplina</button></li>
+          <li><button class="virtud-b virtud-b--fortaleza" type="button" aria-pressed="false" data-texto="crece con tus entrenos, tus récords y tus dominadas."><span class="numeral" aria-hidden="true">II</span>Fortaleza</button></li>
+          <li><button class="virtud-b virtud-b--templanza" type="button" aria-pressed="false" data-texto="crece con lo que comes: apuntarlo y quedarte cerca de tu objetivo."><span class="numeral" aria-hidden="true">III</span>Templanza</button></li>
+          <li><button class="virtud-b virtud-b--sabiduria" type="button" aria-pressed="false" data-texto="crece con la constancia, tus pesadas y las metas que cierras."><span class="numeral" aria-hidden="true">IV</span>Sabiduría</button></li>
         </ul>
-        <p class="nota">Y tu mejor racha de días completos suma 5 XP por día a la Sabiduría.</p>
+        <p class="clipeo__texto" id="virtud-texto" aria-live="polite"><b>Disciplina</b>: crece con tus hábitos y rutinas, y con cada día completo.</p>
       </div>
     </div>
 
-    <h3 class="sr" id="t-virtudes">Las cuatro virtudes</h3>
-    <ul class="virtudes" aria-labelledby="t-virtudes">
-      <li class="virtud aparece"><span class="numeral">I</span><h3>Disciplina</h3><p>Crece con tus hábitos y rutinas, y con cada día completo.</p></li>
-      <li class="virtud virtud--fortaleza aparece"><span class="numeral">II</span><h3>Fortaleza</h3><p>Crece con tus entrenos, tus récords y tus dominadas.</p></li>
-      <li class="virtud virtud--templanza aparece"><span class="numeral">III</span><h3>Templanza</h3><p>Crece con lo que comes: apuntarlo y quedarte cerca de tu objetivo.</p></li>
-      <li class="virtud virtud--sabiduria aparece"><span class="numeral">IV</span><h3>Sabiduría</h3><p>Crece con la constancia, tus pesadas y las metas que cierras.</p></li>
-    </ul>
-    <p class="nota" style="text-align:center">Cada virtud tiene su nivel, en números romanos: el nivel X llega a los 4.000 XP de esa virtud.</p>
-
-    <div class="bloque bloque--inverso" style="margin-top:clamp(72px,9vw,120px)">
-      <div class="bloque__texto aparece">
-        <h3 class="titulo-seccion" style="font-size:clamp(1.7rem,3.4vw,2.5rem)">38 coronas que ganar.</h3>
+    <div class="coronas-cab aparece">
+      <div>
+        <h3 class="titulo-seccion titulo-sub" id="t-coronas">Algunas de las <span class="oro-texto">38 coronas.</span></h3>
         <p class="entradilla">Logros con nombre romano, de la primera semana a los mil días. Una corona ganada no se pierde nunca.</p>
-        <ul class="coronas" id="coronas"></ul>
       </div>
-      <div class="moviles moviles--dos con-pie aparece">
-        <figure class="movil"><img src="capturas/progreso.webp" width="390" height="844" alt="Pantalla Progreso: rango Legado VI con su barra hacia Cónsul y las cuatro virtudes con su nivel en números romanos: Disciplina XI, Fortaleza IX, Templanza III y Sabiduría III." loading="lazy" decoding="async"><figcaption>Rango y virtudes</figcaption></figure>
-        <figure class="movil"><img src="capturas/coronas.webp" width="390" height="844" alt="Las coronas en Progreso: Primer paso, Día perfecto, Corona de siete días, Bautismo de hierro y Laurel de bronce ganadas; Mes estoico, Centuria y Veterano aún por ganar, con su barra de avance." loading="lazy" decoding="async"><figcaption>Coronas ganadas y por ganar</figcaption></figure>
+      <div class="friso__flechas">
+        <button type="button" id="friso-antes" aria-label="Coronas anteriores" aria-controls="coronas">‹</button>
+        <button type="button" id="friso-despues" aria-label="Más coronas" aria-controls="coronas">›</button>
       </div>
     </div>
+    <ul class="coronas" id="coronas" tabindex="0" aria-labelledby="t-coronas"></ul>
   </div>
 </section>
 
@@ -978,19 +1059,22 @@ Entreno: 3 sesiones, 192 min, 2 récords.</div></div>
     document.getElementById("fecha-hoy").textContent = "Hoy, " + dia + " de " + NOMBRES[m];
   })();
 
-  /* ---------- Laurel pequeño (mismo dibujo que las insignias de la app) ---------- */
+  /* ---------- Laurel pequeño: hojas grandes y macizas para que se lea a 40 px ---------- */
   (function () {
-    var g = document.getElementById("laurel-dentro");
-    g.appendChild(el("path", { d: "M17.2 38.5A16 16 0 0 1 10 15M30.8 38.5A16 16 0 0 0 38 15", fill: "none", stroke: "currentColor", "stroke-width": "1.2", "stroke-linecap": "round" }));
-    var hojas = el("g", { fill: "currentColor", "fill-opacity": ".85" });
-    for (var i = 0; i < 7; i++) {
-      var gr = 245 - i * 21, r = gr * Math.PI / 180;
-      var x = 24 + Math.cos(r) * 16, y = 24 - Math.sin(r) * 16, giro = -gr - 20;
-      hojas.appendChild(el("ellipse", { cx: x.toFixed(2), cy: y.toFixed(2), rx: "2.2", ry: "4.6", transform: "rotate(" + giro + " " + x.toFixed(2) + " " + y.toFixed(2) + ")" }));
-      hojas.appendChild(el("ellipse", { cx: (48 - x).toFixed(2), cy: y.toFixed(2), rx: "2.2", ry: "4.6", transform: "rotate(" + (-giro) + " " + (48 - x).toFixed(2) + " " + y.toFixed(2) + ")" }));
-    }
-    g.appendChild(hojas);
-    g.appendChild(el("path", { d: "M20 41.5c2 1.2 6 1.2 8 0", fill: "none", stroke: "currentColor", "stroke-width": "1.4", "stroke-linecap": "round" }));
+    var g = document.getElementById("laurel-dentro"), c = 24, r = 15.5;
+    var HOJITA = "M0,0 C2.6,-3.4 7.4,-3.8 11,0 C7.4,3.8 2.6,3.4 0,0Z";
+    [1, -1].forEach(function (s) {
+      var p = [];
+      for (var a = 20; a <= 150; a += 10) { var gr = (90 + s * a) * Math.PI / 180; p.push((c + r * Math.cos(gr)).toFixed(2) + "," + (c + r * Math.sin(gr)).toFixed(2)); }
+      g.appendChild(el("path", { d: "M" + p.join(" L"), fill: "none", stroke: "currentColor", "stroke-width": "1.3", "stroke-linecap": "round" }));
+      for (var k = 0; k < 6; k++) {
+        var t = k / 5, ang = 90 + s * (28 + t * 122), fuera = k % 2 ? -1 : 1, rr = r + fuera * .6;
+        var x = c + rr * Math.cos(ang * Math.PI / 180), y = c + rr * Math.sin(ang * Math.PI / 180);
+        var giro = ang + s * 90 + s * fuera * -48, esc = (1.05 - t * .3).toFixed(2);
+        g.appendChild(el("path", { d: HOJITA, fill: "currentColor", transform: "translate(" + x.toFixed(2) + " " + y.toFixed(2) + ") rotate(" + giro.toFixed(1) + ") scale(" + esc + ")" }));
+      }
+    });
+    g.appendChild(el("path", { d: "M24 40.2c-2.6-2.4-5.6-2.2-5.2.2.3 1.8 3.2 1.4 5.2-.2zm0 0c2.6-2.4 5.6-2.2 5.2.2-.3 1.8-3.2 1.4-5.2-.2z", fill: "currentColor" }));
   })();
 
   /* ---------- La corona del hero (mismo trazado que Corona.jsx de la app) ---------- */
@@ -1098,40 +1182,141 @@ Entreno: 3 sesiones, 192 min, 2 récords.</div></div>
     ["inicio", "instalar", "final"].forEach(function (id) { var n = document.getElementById(id); if (n) io.observe(n); });
   })();
 
-  /* ---------- La columna de rangos (Tirón → Emperador) ---------- */
+  /* ---------- La columna de rangos (Tirón → Emperador), fiel a servidor/progreso.mjs ---------- */
   var RANGOS = [["Tirón",0],["Legionario",300],["Decurión",1000],["Centurión",2500],["Tribuno",5000],["Legado",9000],["Cónsul",15000],["César",24000],["Emperador",36000]];
-  var fuste = document.getElementById("fuste"), tambores = [];
-  RANGOS.forEach(function (rg, i) {
-    var li = document.createElement("li"); li.className = "tambor";
-    li.innerHTML = '<span class="tambor__nombre">' + romano(i + 1) + " · " + rg[0] + '</span><span class="tambor__xp">' + miles(rg[1]) + "</span>";
-    fuste.appendChild(li); tambores.push(li);
+  var MAX_XP = 40000;
+  ["tambores", "tambores-oro"].forEach(function (id) {
+    var ol = document.getElementById(id);
+    RANGOS.forEach(function (rg, i) {
+      var li = document.createElement("li"); li.className = "tambor";
+      li.innerHTML = '<span class="tambor__nombre">' + romano(i + 1) + " · " + rg[0] + '</span><span class="tambor__xp">' + miles(rg[1]) + "</span>";
+      ol.appendChild(li);
+    });
   });
+  var fuste = document.getElementById("fuste"), oro = document.getElementById("oro"), cinta = document.getElementById("cinta");
+  var tambores = [].slice.call(document.querySelectorAll("#tambores .tambor"));
   var rango = document.getElementById("xp"), xpCifra = document.getElementById("xp-cifra"), xpRango = document.getElementById("xp-rango");
-  function subir() {
-    var xp = Number(rango.value), i = 0;
-    while (i + 1 < RANGOS.length && xp >= RANGOS[i + 1][1]) i++;
-    tambores.forEach(function (t, j) { t.classList.toggle("es-alcanzado", j <= i); t.classList.toggle("es-actual", j === i); });
-    xpCifra.textContent = miles(xp) + " XP";
-    var sig = RANGOS[i + 1];
-    xpRango.textContent = RANGOS[i][0] + " " + romano(i + 1) + (sig ? " · te faltan " + miles(sig[1] - xp) + " XP para " + sig[0] : " · la cima del Imperio");
-    rango.style.setProperty("--p", (xp / Number(rango.max) * 100) + "%");
+  function indiceDe(xp) { var i = 0; while (i + 1 < RANGOS.length && xp >= RANGOS[i + 1][1]) i++; return i; }
+  /* Altura del oro en tambores: el del rango alcanzado queda lleno y el siguiente se va llenando. */
+  function nivelDe(xp) {
+    var i = indiceDe(xp), sig = RANGOS[i + 1];
+    var parte = sig ? (xp - RANGOS[i][1]) / (sig[1] - RANGOS[i][1]) : 0;
+    return Math.min(RANGOS.length, i + 1 + parte);
   }
-  rango.addEventListener("input", subir); subir();
+  /* El éntasis del clip-path: fracción estrechada por lado a una altura dada (0 abajo, 1 arriba) */
+  var PUNTOS = [[0, 0], [1 / 3, 0], [.5, .0066], [2 / 3, .0162], [5 / 6, .0275], [1, .04]];
+  function estrechez(y) {
+    for (var k = 1; k < PUNTOS.length; k++) if (y <= PUNTOS[k][0]) { var a = PUNTOS[k - 1], b = PUNTOS[k]; return a[1] + (b[1] - a[1]) * (y - a[0]) / (b[0] - a[0]); }
+    return .04;
+  }
+  var rangoPintado = -1;
+  function colocarCinta(i, instantaneo) {
+    var t = tambores[i], alto = fuste.offsetHeight, ancho = fuste.offsetWidth;
+    var y = t.offsetTop, centro = 1 - (y + t.offsetHeight) / alto;      /* la cinta va al pie del tambor */
+    var e = estrechez(Math.max(0, centro)) * ancho;
+    cinta.classList.toggle("sin-transicion", !!instantaneo);
+    cinta.style.width = (ancho - 2 * e) + "px";
+    cinta.style.transform = "translate(" + (fuste.offsetLeft + e) + "px," + (fuste.offsetTop + y) + "px)";
+  }
+  function subir(instantaneo) {
+    var xp = Number(rango.value), i = indiceDe(xp), sig = RANGOS[i + 1];
+    oro.style.setProperty("--nivel", (nivelDe(xp) / RANGOS.length * fuste.offsetHeight).toFixed(1) + "px");
+    if (i !== rangoPintado || instantaneo) { colocarCinta(i, instantaneo); rangoPintado = i; }
+    xpCifra.textContent = miles(xp) + " XP";
+    rango.setAttribute("aria-valuetext", miles(xp) + " XP, " + RANGOS[i][0]);
+    xpRango.textContent = RANGOS[i][0] + " " + romano(i + 1) + (sig ? " · te faltan " + miles(sig[1] - xp) + " XP para " + sig[0] : " · la cima del Imperio");
+    rango.style.setProperty("--p", (xp / MAX_XP * 100) + "%");
+  }
+  var anim = 0;
+  function animarA(destino, ms) {
+    cancelAnimationFrame(anim);
+    var desde = Number(rango.value), t0 = null;
+    if (reducido) { rango.value = destino; subir(); return; }
+    (function paso(t) {
+      if (t0 === null) t0 = t;
+      var k = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - k, 3);
+      rango.value = Math.round((desde + (destino - desde) * e) / 50) * 50; subir();
+      if (k < 1) anim = requestAnimationFrame(paso);
+    })(performance.now());
+  }
+  rango.addEventListener("input", function () { cancelAnimationFrame(anim); subir(); });
+  addEventListener("resize", function () { subir(true); });
+  subir(true);
+  /* Al entrar en pantalla, la experiencia sube de 0 a 2.500 como oro fundido */
+  if ("IntersectionObserver" in window && !reducido) {
+    rango.value = 0; subir(true);
+    var ioCol = new IntersectionObserver(function (es) {
+      if (es.some(function (e) { return e.isIntersecting; })) { ioCol.disconnect(); setTimeout(function () { animarA(2500, 1800); }, 350); }
+    }, { threshold: .45 });
+    ioCol.observe(fuste);
+  }
 
-  /* ---------- Coronas (las de la app, con su condición) ---------- */
+  /* ---------- El ritmo: la XP de la demo del hero proyectada sobre los rangos ---------- */
+  (function () {
+    var texto = document.getElementById("ritmo-texto"), ver = document.getElementById("ritmo-ver");
+    function dias(umbral, xpDia) { return Math.ceil(umbral / xpDia); }
+    function plazo(d) { return d < 730 ? miles(d) + (d === 1 ? " día" : " días") : "unos " + Math.round(d / 365) + " años"; }
+    alCambiar.push(function (d) {
+      ver.hidden = !d.xp;
+      if (!d.xp) { texto.textContent = "Marca hábitos en la tablilla de arriba y te digo en cuántos días ascenderías."; return; }
+      texto.innerHTML = "Con <b>" + d.xp + " XP al día</b> como hoy, serías <b>Legionario en " + plazo(dias(300, d.xp)) + "</b>, <b>Centurión en " + plazo(dias(2500, d.xp)) +
+        "</b> y Emperador en " + plazo(dias(36000, d.xp)) + ".";
+    });
+    ver.addEventListener("click", function () { animarA(Math.min(MAX_XP, demo.xp * 30), 1200); });
+    pintar();
+  })();
+
+  /* ---------- El clipeus virtutis: cuatro arcos, cuatro virtudes ---------- */
+  (function () {
+    var esc = document.getElementById("clipeo"), cx = 110, COLORES = ["#c9a45c", "#d49aa0", "#86b5a2", "#b3a3d6"];
+    var bot = [].slice.call(document.querySelectorAll(".virtud-b")), txt = document.getElementById("virtud-texto");
+    function punto(r, g) { var a = (g - 90) * Math.PI / 180; return (cx + r * Math.cos(a)).toFixed(2) + " " + (cx + r * Math.sin(a)).toFixed(2); }
+    esc.appendChild(el("circle", { cx: cx, cy: cx, r: 104, fill: "#2a1620", stroke: "#c9a45c", "stroke-width": "1.5" }));
+    esc.appendChild(el("circle", { cx: cx, cy: cx, r: 98, fill: "none", stroke: "rgba(201,164,92,.35)", "stroke-width": ".8" }));
+    for (var r = 0; r < 24; r++) esc.appendChild(el("circle", { cx: punto(101, r * 15).split(" ")[0], cy: punto(101, r * 15).split(" ")[1], r: 1.3, fill: "rgba(227,201,142,.55)" }));
+    var arcos = COLORES.map(function (c, i) {
+      var a = el("path", { d: "M" + punto(78, i * 90 + 4) + " A78 78 0 0 1 " + punto(78, i * 90 + 86), stroke: c, "class": "clipeo__arco" });
+      a.addEventListener("click", function () { elegir(i); });
+      a.addEventListener("mouseenter", function () { elegir(i); });
+      esc.appendChild(a); return a;
+    });
+    esc.appendChild(el("circle", { cx: cx, cy: cx, r: 62, fill: "none", stroke: "rgba(201,164,92,.3)", "stroke-width": ".8" }));
+    esc.appendChild(el("circle", { cx: cx, cy: cx, r: 46, fill: "#3a2130", stroke: "#c9a45c", "stroke-width": "1.2" }));
+    var u = el("use", { href: "#laurel", x: cx - 34, y: cx - 34, width: 68, height: 68, color: "#e3c98e" }); esc.appendChild(u);
+    var num = el("text", { x: cx, y: cx + 7, "text-anchor": "middle", fill: "#efe6d6", "font-family": "Cinzel, serif", "font-size": "20", "font-weight": "600" }); esc.appendChild(num);
+    function elegir(i) {
+      bot.forEach(function (b, j) { b.setAttribute("aria-pressed", String(i === j)); });
+      arcos.forEach(function (a, j) { a.classList.toggle("es-activo", i === j); });
+      num.textContent = romano(i + 1); num.setAttribute("fill", COLORES[i]);
+      txt.style.setProperty("--c", COLORES[i]);
+      txt.innerHTML = "<b>" + bot[i].textContent.replace(/^[IV]+/, "") + "</b>: " + bot[i].dataset.texto;
+    }
+    bot.forEach(function (b, i) { b.addEventListener("click", function () { elegir(i); }); b.addEventListener("mouseenter", function () { elegir(i); }); b.addEventListener("focus", function () { elegir(i); }); });
+    elegir(0);
+  })();
+
+  /* ---------- Coronas (las de la app, con su condición) en un friso ---------- */
   var CORONAS = [
     ["Primer paso","Marca tu primer hábito"],["Día perfecto","Completa todo lo de un día"],["Corona de siete días","7 días seguidos completos"],
     ["Bautismo de hierro","Termina tu primera sesión"],["Laurel de bronce","Bate un récord personal"],["Semana de legión","2 días de gimnasio en una semana"],
-    ["Diario del cónsul","Registra la comida 7 días"],["Mes estoico","30 días seguidos completos"],["Laurel de oro","25 récords personales"],
-    ["Campaña de invierno","12 semanas cumpliendo el gimnasio"],["Centuria","100 días seguidos completos"],["Año de Marco Aurelio","365 días seguidos completos"],
-    ["Mil jornadas","1.000 días completos"],["Pax romana","Mantén tu peso ideal 90 días"]
+    ["Diario del cónsul","Registra la comida 7 días"],["Mes estoico","30 días seguidos completos"],["Veterano","50 sesiones de entreno"],["Laurel de oro","25 récords personales"],
+    ["Campaña de invierno","12 semanas cumpliendo el gimnasio"],["Centuria","100 días seguidos completos"],["Pretoriano","100 sesiones de entreno"],["Gladiador","250 sesiones de entreno"],
+    ["Corona cívica","100 récords personales"],["Año de Marco Aurelio","365 días seguidos completos"],["Mil jornadas","1.000 días completos"],["Pax romana","Mantén tu peso ideal 90 días"]
   ];
   var ul = document.getElementById("coronas");
-  CORONAS.forEach(function (c, i) {
-    var li = document.createElement("li"); li.className = "corona-logro" + (i > 6 ? " es-lejana" : "");
-    li.innerHTML = '<svg viewBox="0 0 48 48" aria-hidden="true"><use href="#laurel"/></svg><b>' + c[0] + "</b><span>" + c[1] + "</span>";
+  CORONAS.forEach(function (c) {
+    var li = document.createElement("li"); li.className = "corona-logro";
+    li.innerHTML = '<span class="corona-logro__medallon"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#laurel"/></svg></span><b><span class="sr">Corona </span>' + c[0] + '</b><span><span class="sr">: </span>' + c[1] + "</span>";
     ul.appendChild(li);
   });
+  (function () {
+    var antes = document.getElementById("friso-antes"), despues = document.getElementById("friso-despues");
+    function paso() { return ul.querySelector(".corona-logro").offsetWidth * 2; }
+    function estado() { var fin = ul.scrollLeft + ul.clientWidth >= ul.scrollWidth - 4; antes.disabled = ul.scrollLeft < 4; despues.disabled = fin; ul.classList.toggle("al-final", fin); }
+    antes.addEventListener("click", function () { ul.scrollBy({ left: -paso(), behavior: reducido ? "auto" : "smooth" }); });
+    despues.addEventListener("click", function () { ul.scrollBy({ left: paso(), behavior: reducido ? "auto" : "smooth" }); });
+    ul.addEventListener("scroll", estado, { passive: true }); estado();
+  })();
 
   /* ---------- Pestañas iPhone / Android ---------- */
   var tabs = [].slice.call(document.querySelectorAll('.sistemas [role="tab"]'));
