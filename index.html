@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Aurelia — Cada día, una corona de laurel</title>
+<script>document.documentElement.classList.add("js")</script>
 <meta name="description" content="Aurelia es una app gratuita de hábitos, entreno, comida y peso inspirada en Marco Aurelio y los estoicos. Cumple lo de hoy, dora tu corona de laurel y asciende de Tirón a Emperador. Sin cuentas: tus datos, en tu móvil.">
 <meta name="theme-color" content="#22121a">
 <meta name="color-scheme" content="dark">
@@ -569,8 +570,8 @@ details.mas .lista-oro{margin-top:8px}
 
 /* aparición suave */
 @media (prefers-reduced-motion:no-preference){
-  .aparece{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
-  .aparece.es-visible{opacity:1;transform:none}
+  .js .aparece{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+  .js .aparece.es-visible{opacity:1;transform:none}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
