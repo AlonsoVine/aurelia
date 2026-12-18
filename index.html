@@ -1622,7 +1622,10 @@ Entreno: 3 sesiones, 192 min, 2 récords.</div></div>
   "use strict";
   /* ---------- Contador anónimo de visitas (GoatCounter, sin cookies; respeta «No rastrear») ---------- */
   var CONTADOR = "https://aurelia-alonsovine.goatcounter.com";
-  if (location.hostname === "aurelia.alonsovine.com" && navigator.doNotTrack !== "1") {
+  var NO_CONTAR = "aurelia-no-contar";
+  try { if (/[?&]soy-yo\b/.test(location.search)) localStorage.setItem(NO_CONTAR, "1"); } catch (e) {}
+  function soyYo() { try { return !!localStorage.getItem(NO_CONTAR); } catch (e) { return false; } }
+  if (location.hostname === "aurelia.alonsovine.com" && navigator.doNotTrack !== "1" && !soyYo()) {
     new Image().src = CONTADOR + "/count?p=%2F&r=" + encodeURIComponent(document.referrer) + "&rnd=" + Math.random().toString(36).slice(2);
   }
 
@@ -1649,7 +1652,8 @@ Entreno: 3 sesiones, 192 min, 2 récords.</div></div>
         .then(function (r) {
           var ins = r[0], app = r[1], web = r[2], gh = r[3], h = "";
           h += "<h3>La app</h3>";
-          h += ins || app ? cifras([["instalaciones", ins && ins.count], ["aperturas de la app", app && app.count], ["visitas a la web", web && web.count], ["visitantes únicos de la web", web && web.count_unique]])
+          h += ins || app ? cifras([["móviles con la app instalada", ins && ins.count], ["aperturas de la app", app && app.count], ["visitantes de la web", web && web.count_unique], ["visitas a la web", web && web.count]])
+              + '<p class="panel__nota">Cada móvil cuenta una sola vez al instalarla, aunque la reinstale o la abra mil veces. No se cuentan los móviles ni navegadores marcados como tuyos.</p>'
             : '<p class="panel__nota">El contador aún no responde: falta crear el sitio «aurelia-alonsovine» en GoatCounter y activar en sus ajustes los contadores públicos.</p>';
           h += "<h3>El código en GitHub</h3>";
           if (gh) {
@@ -1661,7 +1665,14 @@ Entreno: 3 sesiones, 192 min, 2 récords.</div></div>
             } else h += '<p class="panel__nota">Visitas y clones del repo: falta el secreto TOKEN_TRAFICO en el repo de la web.</p>';
             h += '<p class="panel__nota">Actualizado el ' + new Date(gh.actualizado).toLocaleString("es-ES", { dateStyle: "medium", timeStyle: "short" }) + ".</p>";
           } else h += '<p class="panel__nota">Aún no hay estadisticas.json: aparece con el siguiente despliegue.</p>';
+          h += "<h3>Este navegador</h3>";
+          h += '<p class="panel__nota">' + (soyYo() ? "Marcado como tuyo: no se cuenta." : "Se cuenta como un visitante más.") + ' En la app de cada móvil se marca con diez toques en «Aurelia», arriba a la izquierda.</p>';
+          h += '<p><button type="button" class="boton boton--oro" id="panel-soy-yo">' + (soyYo() ? "Volver a contarlo" : "No contar este navegador") + "</button></p>";
           cuerpo.innerHTML = h;
+          document.getElementById("panel-soy-yo").addEventListener("click", function () {
+            try { if (soyYo()) localStorage.removeItem(NO_CONTAR); else localStorage.setItem(NO_CONTAR, "1"); } catch (e) {}
+            abrir();
+          });
         });
     }
   })();
