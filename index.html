@@ -108,8 +108,8 @@ section{position:relative}
 /* botones */
 .boton{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;
   font:700 1.06rem/1 var(--texto);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .2s var(--ease),box-shadow .2s,background .2s,color .2s}
-.boton--oro{background:var(--oro-grad);color:#2a1620;box-shadow:0 10px 30px -10px rgba(201,164,92,.65),inset 0 1px 0 rgba(255,255,255,.35)}
-.boton--oro:hover{color:#2a1620;transform:translateY(-2px);box-shadow:0 16px 40px -12px rgba(201,164,92,.8),inset 0 1px 0 rgba(255,255,255,.35)}
+.boton--oro{background:#c9a45c;border-color:#c9a45c;color:#22121a}
+.boton--oro:hover{color:#22121a;background:#d8b878;border-color:#d8b878}
 .boton--linea{border-color:var(--vena-fuerte);color:var(--hueso);background:rgba(255,255,255,.02)}
 .boton--linea:hover{border-color:var(--oro);color:var(--oro-claro)}
 .boton svg{width:20px;height:20px;flex:none}
@@ -192,9 +192,7 @@ section{position:relative}
   background:rgba(255,255,255,.025);color:var(--hueso);font:500 1.04rem/1.2 var(--texto);text-align:left;cursor:pointer;transition:border-color .2s,background .2s,box-shadow .3s}
 .habito:hover{border-color:var(--vena-fuerte);background:rgba(255,255,255,.045)}
 /* halo en el siguiente hábito por marcar */
-.habito.es-siguiente{border-color:rgba(227,201,142,.5);box-shadow:0 0 0 3px rgba(227,201,142,.08),0 0 26px -6px rgba(227,201,142,.45)}
-@media (prefers-reduced-motion:no-preference){.habito.es-siguiente{animation:halo 2.4s ease-in-out infinite}}
-@keyframes halo{50%{box-shadow:0 0 0 5px rgba(227,201,142,.1),0 0 34px -4px rgba(227,201,142,.6)}}
+.habito.es-siguiente{border-color:rgba(227,201,142,.55)}
 .habito__marca{display:grid;place-items:center;width:32px;height:32px;flex:none;border-radius:50%;border:1.5px solid rgba(201,164,92,.5);transition:background .3s,border-color .3s}
 .habito__marca svg{width:16px;height:16px;fill:none;stroke:#22121a;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:scale(.6);transition:opacity .25s,transform .3s var(--ease)}
 .habito[aria-pressed="true"] .habito__marca{background:var(--patina);border-color:var(--patina)}
@@ -202,10 +200,24 @@ section{position:relative}
 .habito__texto{flex:1;display:grid}
 .habito__texto small{font-size:.86rem;color:var(--hueso-3);font-weight:400}
 .habito__xp{font-family:var(--display);font-size:.8rem;color:var(--oro);opacity:.75}
+.teselas{width:100%;max-width:420px;display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:2px 0 0;padding:0;list-style:none}
+.tesela{position:relative;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:4px 8px;width:100%;height:100%;padding:10px;border-radius:14px;border:1px solid var(--vena);
+  background:rgba(255,255,255,.025);color:var(--hueso);font:inherit;text-align:left;cursor:pointer;transition:border-color .2s,background .2s}
+.tesela:hover{border-color:var(--vena-fuerte);background:rgba(255,255,255,.045)}
+.tesela svg{width:20px;height:20px;fill:none;stroke:var(--oro);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tesela__texto{display:grid;grid-column:1/-1;gap:1px;min-width:0}
+.tesela__texto b{font:600 .72rem/1.2 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--oro)}
+.tesela__texto span{font-size:.9rem;line-height:1.25;color:var(--hueso-2)}
+.tesela__xp{grid-row:1;grid-column:2;justify-self:end;font-family:var(--display);font-size:.78rem;color:var(--oro);opacity:.75}
+.tesela[aria-pressed="true"]{border-color:var(--patina);background:rgba(134,181,162,.1)}
+.tesela[aria-pressed="true"] svg{stroke:var(--patina)}
+.tesela[aria-pressed="true"] .tesela__texto span{color:var(--patina)}
+@media (max-width:380px){.tesela__texto span{font-size:.84rem}}
 .tablilla__pie{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;max-width:420px;font-size:.95rem;color:var(--hueso-3)}
 .tablilla__pie output{font-family:var(--display);color:var(--oro-claro);font-size:1rem}
 .enlace-boton{background:none;border:0;min-height:44px;padding:0 4px;color:var(--oro-claro);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .premio{width:100%;max-width:420px;display:grid}
+.premio[hidden]{display:none}
 .premio .boton{width:100%}
 @media (prefers-reduced-motion:no-preference){.premio:not([hidden]){animation:asoma .7s var(--ease) both}}
 @keyframes asoma{from{opacity:0;transform:translateY(12px)}}
@@ -451,7 +463,7 @@ cite{font-style:normal}
 .instalar > .contenedor,.final > .contenedor{position:relative}
 .caminos{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;margin-top:52px;align-items:start}
 .camino{position:relative;padding:clamp(24px,3.4vw,40px);border-radius:24px;border:1px solid var(--vena);background:rgba(44,24,34,.7)}
-.camino--principal{border-color:rgba(201,164,92,.55);background:linear-gradient(180deg,rgba(74,42,59,.6),rgba(44,24,34,.85));box-shadow:0 30px 90px -40px rgba(201,164,92,.45)}
+.camino--principal{border-color:rgba(201,164,92,.55);background:linear-gradient(180deg,rgba(74,42,59,.6),rgba(44,24,34,.85));}
 .camino__etiqueta{display:inline-block;font-family:var(--display);font-size:.72rem;letter-spacing:.24em;padding:6px 12px;border-radius:999px;border:1px solid var(--vena-fuerte);color:var(--oro-claro)}
 .camino--principal .camino__etiqueta{background:var(--oro-grad);color:#2a1620;border-color:transparent}
 .camino h3{font-size:clamp(1.6rem,3vw,2.1rem);margin-top:16px}
@@ -588,7 +600,8 @@ details.mas .lista-oro{margin-top:8px}
         <li><a href="#honores">Rangos</a></li>
         <li><a href="#entreno">Entreno</a></li>
         <li><a href="#comida">Comida</a></li>
-        <li><a href="#cuerpo">Peso</a></li>
+        <li><a href="#sueno">Sueño</a></li>
+        <li><a href="#cuerpo">Cuerpo</a></li>
         <li><a href="#preguntas">Preguntas</a></li>
       </ul>
     </nav>
@@ -605,7 +618,7 @@ details.mas .lista-oro{margin-top:8px}
     <div class="hero__texto">
       <p class="hero__inscripcion"><span id="fecha-romana" aria-hidden="true">AVRELIA · MMXXVI</span><span class="sr" id="fecha-hoy"></span></p>
       <h1 id="titulo"><span class="oro-texto">Cada día,</span> <span class="linea2">una corona de laurel.</span></h1>
-      <p class="hero__sub"><strong>Aurelia</strong> es tu app de hábitos, entreno, comida y peso<span class="hero__sub-largo">, inspirada en <strong>Marco Aurelio y los estoicos</strong>. Cumple lo de hoy y la corona se dora hoja a hoja; sé constante y asciende de <strong>Tirón a Emperador</strong></span><span class="hero__sub-corto"> al modo estoico</span>.</p>
+      <p class="hero__sub"><strong>Aurelia</strong> es tu app de hábitos, entreno, comida, sueño y peso<span class="hero__sub-largo">, inspirada en <strong>Marco Aurelio y los estoicos</strong>. Cumple lo de hoy y la corona se dora hoja a hoja; sé constante y asciende de <strong>Tirón a Emperador</strong></span><span class="hero__sub-corto"> al modo estoico</span>.</p>
       <div class="hero__acciones">
         <div class="cta">
           <a class="boton boton--oro boton--grande" href="/app/">
@@ -619,7 +632,7 @@ details.mas .lista-oro{margin-top:8px}
     </div>
 
     <div class="tablilla" id="tablilla" aria-labelledby="t-demo">
-      <h2 id="t-demo" class="sr">Prueba: marca los hábitos de ejemplo y mira cómo se dora la corona</h2>
+      <h2 id="t-demo" class="sr">Prueba: marca los hábitos de ejemplo y mira cómo se dora la corona; el entreno, el sueño y la comida suman experiencia</h2>
       <figure class="corona" id="corona">
         <svg viewBox="0 0 240 240" aria-hidden="true" id="corona-svg">
           <defs>
@@ -628,7 +641,7 @@ details.mas .lista-oro{margin-top:8px}
             </linearGradient>
           </defs>
         </svg>
-        <figcaption class="corona__centro"><span class="corona__cifra" id="corona-cifra">0</span><span class="corona__de" id="corona-de">de 6 hechos</span></figcaption>
+        <figcaption class="corona__centro"><span class="corona__cifra" id="corona-cifra">0</span><span class="corona__de" id="corona-de">de 4 hechos</span></figcaption>
         <span class="corona__sello" aria-hidden="true">DIES PERFECTVS</span>
       </figure>
       <div class="lluvia" id="lluvia" aria-hidden="true"></div>
@@ -637,9 +650,12 @@ details.mas .lista-oro{margin-top:8px}
         <li><button class="habito" type="button" aria-pressed="false"><span class="habito__marca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="habito__texto">Cuidado de la piel<small>Mañana · 4 pasos</small></span><span class="habito__xp" aria-hidden="true">+10</span></button></li>
         <li><button class="habito" type="button" aria-pressed="false"><span class="habito__marca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="habito__texto">Creatina<small>5 g · quedan 42 tomas</small></span><span class="habito__xp" aria-hidden="true">+10</span></button></li>
         <li><button class="habito" type="button" aria-pressed="false"><span class="habito__marca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="habito__texto">Agua<small>8 vasos</small></span><span class="habito__xp" aria-hidden="true">+10</span></button></li>
-        <li><button class="habito" type="button" aria-pressed="false"><span class="habito__marca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="habito__texto">10.000 pasos<small>Cualquier momento</small></span><span class="habito__xp" aria-hidden="true">+10</span></button></li>
-        <li><button class="habito" type="button" aria-pressed="false"><span class="habito__marca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="habito__texto">Leer<small>Noche</small></span><span class="habito__xp" aria-hidden="true">+10</span></button></li>
-        <li><button class="habito" type="button" aria-pressed="false"><span class="habito__marca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="habito__texto">Cuidado de la piel<small>Noche · 3 pasos</small></span><span class="habito__xp" aria-hidden="true">+10</span></button></li>
+        <li><button class="habito" type="button" aria-pressed="false"><span class="habito__marca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="habito__texto">Leer<small>Noche · 20 páginas</small></span><span class="habito__xp" aria-hidden="true">+10</span></button></li>
+      </ul>
+      <ul class="teselas" aria-label="Más de hoy">
+        <li><button class="tesela" type="button" aria-pressed="false" data-xp="50" data-hecho="Sesión hecha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8v8M3 10v4M18 8v8M21 10v4M6 12h12"/></svg><span class="tesela__texto"><b>Entreno</b><span>Hoy toca Pierna</span></span><span class="tesela__xp" aria-hidden="true">+50</span></button></li>
+        <li><button class="tesela" type="button" aria-pressed="false" data-xp="0" data-hecho="Noche apuntada"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span class="tesela__texto"><b>Sueño</b><span>Anoche 7 h 50</span></span></button></li>
+        <li><button class="tesela" type="button" aria-pressed="false" data-xp="15" data-hecho="Día apuntado"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16a8 8 0 0 1-16 0zM9 8c0-2 2-2 2-4M14 8c0-2 2-2 2-4"/></svg><span class="tesela__texto"><b>Comida</b><span>1.208 kcal libres</span></span><span class="tesela__xp" aria-hidden="true">+15</span></button></li>
       </ul>
       <div class="tablilla__pie">
         <span>XP de hoy: <output id="xp-hoy">0</output></span>
@@ -658,7 +674,7 @@ details.mas .lista-oro{margin-top:8px}
     <h2 id="t-gestae" class="gestae__titulo">Res gestae</h2>
     <ul class="gestae__lista">
       <li><b>887</b> ejercicios</li>
-      <li><b>38</b> coronas</li>
+      <li><b>39</b> coronas</li>
       <li><b>9</b> rangos</li>
       <li><b>0</b> cuentas</li>
       <li><a href="https://github.com/AlonsoVine/aurelia-app"><b>MIT</b> código abierto, con atribución</a></li>
@@ -683,6 +699,7 @@ details.mas .lista-oro{margin-top:8px}
         <ul class="lista-oro">
           <li><strong>Racha y semana de lunes a domingo</strong>, con una barra por día que se vuelve verde pátina al completarlo.</li>
           <li><strong>Una cita estoica cada día</strong>, de las <cite>Meditaciones</cite>, para empezar con la cabeza en su sitio.</li>
+          <li><strong>A tu medida</strong>: ¿no entrenas o no quieres contar calorías? Apaga Rutinas, Entreno, Comida o Sueño en Ajustes y desaparecen de la app.</li>
           <li><strong>Pórfido de noche, mármol de día</strong>: modo oscuro imperial, modo claro de mármol con vetas de bronce, o el de tu móvil.</li>
         </ul>
         </details>
@@ -755,8 +772,8 @@ details.mas .lista-oro{margin-top:8px}
         </div>
         <div class="ritmo" id="ritmo">
           <span class="ritmo__titulo">TU RITMO</span>
-          <p id="ritmo-texto" aria-live="polite">Marca hábitos en la tablilla de arriba y te digo en cuántos días ascenderías.</p>
-          <small>Solo con esos hábitos. Entrenar, apuntar la comida o pesarte suma más.</small>
+          <p id="ritmo-texto" aria-live="polite">Marca lo de la tablilla de arriba y te digo en cuántos días ascenderías.</p>
+          <small>Solo con lo de la tablilla. Pesarte, batir récords o cerrar metas suma más.</small>
           <button class="enlace-boton" type="button" id="ritmo-ver" hidden>Llévalo a la columna: un mes así</button>
         </div>
         <div class="edicto">
@@ -770,6 +787,7 @@ details.mas .lista-oro{margin-top:8px}
             <li><span>Cada día con la comida apuntada</span><b>+15</b></li>
             <li><span>Cada día cerca de tus calorías</span><b>+15</b></li>
             <li><span>Cada pesada</span><b>+10</b></li>
+            <li><span>Cada miliario alcanzado</span><b>+40</b></li>
             <li><span>Cada meta cumplida</span><b>+100</b></li>
           </ul>
           <p class="edicto__pie">Y tu mejor racha de días completos suma 5 XP por día a la Sabiduría.</p>
@@ -786,7 +804,7 @@ details.mas .lista-oro{margin-top:8px}
           <li><button class="virtud-b" type="button" aria-pressed="true" data-texto="crece con tus hábitos y rutinas, y con cada día completo."><span class="numeral" aria-hidden="true">I</span>Disciplina</button></li>
           <li><button class="virtud-b virtud-b--fortaleza" type="button" aria-pressed="false" data-texto="crece con tus entrenos, tus récords y tus dominadas."><span class="numeral" aria-hidden="true">II</span>Fortaleza</button></li>
           <li><button class="virtud-b virtud-b--templanza" type="button" aria-pressed="false" data-texto="crece con lo que comes: apuntarlo y quedarte cerca de tu objetivo."><span class="numeral" aria-hidden="true">III</span>Templanza</button></li>
-          <li><button class="virtud-b virtud-b--sabiduria" type="button" aria-pressed="false" data-texto="crece con la constancia, tus pesadas y las metas que cierras."><span class="numeral" aria-hidden="true">IV</span>Sabiduría</button></li>
+          <li><button class="virtud-b virtud-b--sabiduria" type="button" aria-pressed="false" data-texto="crece con la constancia, tus pesadas, los miliarios del camino y las metas que cierras."><span class="numeral" aria-hidden="true">IV</span>Sabiduría</button></li>
         </ul>
         <p class="clipeo__texto" id="virtud-texto" aria-live="polite"><b>Disciplina</b>: crece con tus hábitos y rutinas, y con cada día completo.</p>
       </div>
@@ -794,7 +812,7 @@ details.mas .lista-oro{margin-top:8px}
 
     <div class="coronas-cab aparece">
       <div>
-        <h3 class="titulo-seccion titulo-sub" id="t-coronas">Algunas de las <span class="oro-texto">38 coronas.</span></h3>
+        <h3 class="titulo-seccion titulo-sub" id="t-coronas">Algunas de las <span class="oro-texto">39 coronas.</span></h3>
         <p class="entradilla">Logros con nombre romano, de la primera semana a los mil días. Una corona ganada no se pierde nunca.</p>
       </div>
       <div class="friso__flechas">
@@ -816,11 +834,12 @@ details.mas .lista-oro{margin-top:8px}
         <p class="entradilla">Te dice qué toca hoy, te acompaña serie a serie y recuerda lo que levantaste la última vez para que la siguiente sea un poco mejor.</p>
         <ul class="lista-oro">
           <li><strong>887 ejercicios con fotos</strong>, traducidos y filtrables por músculo, material o «en casa».</li>
-          <li><strong>Planes que rotan por semanas</strong>: por músculos o en superseries, cada plan las semanas que digas.</li>
+          <li><strong>Un plan hecho para ti</strong>: respondes seis preguntas (objetivo, nivel, días, tiempo, dónde entrenas y lesiones) y Claude te propone un plan que corriges antes de guardarlo.</li>
           <li><strong>Sesión en vivo</strong> con el peso y las repeticiones de la última vez y un descanso con cuenta atrás que avisa al terminar.</li>
         </ul>
         <details class="mas"><summary>Todo lo que hace</summary>
         <ul class="lista-oro">
+          <li><strong>Planes que rotan por semanas</strong>: por músculos o en superseries, cada plan las semanas que digas.</li>
           <li><strong>Progresión</strong>: si completas todas las repeticiones, te propone subir (2,5 kg por defecto, configurable) y te avisa si llevas semanas estancado.</li>
           <li><strong>Semana de descarga</strong> cada tantas semanas como elijas: menos peso y una serie menos para recuperar.</li>
           <li><strong>Récords y gráfica de 1RM</strong> por ejercicio, y <strong>calentamiento</strong> sugerido con series de aproximación.</li>
@@ -866,7 +885,9 @@ details.mas .lista-oro{margin-top:8px}
         <details class="mas"><summary>Todo lo que hace</summary>
         <ul class="lista-oro">
           <li><strong>Objetivos de calorías y macros</strong> calculados con tu perfil y el ritmo que elijas, y editables a mano.</li>
-          <li>Desayuno, comida, merienda, cena y picoteo, con <strong>«Guardar esta comida»</strong> para repetirla otro día.</li>
+          <li><strong>Descríbelo con palabras</strong>: «dos huevos fritos con patatas» y Claude lo desglosa igual que con una foto.</li>
+          <li><strong>Raciones</strong>: el «+» suma otra ración en la misma fila (con deshacer), y lo último apuntado queda arriba para repetirlo.</li>
+          <li>Desayuno, comida, merienda, cena y picoteo, con <strong>«Guardar esta comida»</strong> para repetirla otro día o llevarla a Mis platos.</li>
         </ul>
         </details>
       </div>
@@ -878,17 +899,40 @@ details.mas .lista-oro{margin-top:8px}
   </div>
 </section>
 
-<!-- ===================== CUERPO ===================== -->
-<section class="seccion vetas" id="cuerpo" aria-labelledby="t-cuerpo">
+<!-- ===================== SUEÑO ===================== -->
+<section class="seccion vetas" id="sueno" aria-labelledby="t-sueno">
   <div class="contenedor">
     <div class="bloque">
       <div class="bloque__texto aparece">
-        <span class="lapida">V · Peso</span>
+        <span class="lapida">V · Sueño</span>
+        <h2 class="titulo-seccion" id="t-sueno">Cada noche, <span class="oro-texto">en un reloj de sol.</span></h2>
+        <p class="entradilla">Al levantarte arrastras dos puntos en el reloj: cuándo te acostaste y cuándo te levantaste. Aurelia calcula las horas, las compara con tu objetivo y te enseña tu trayectoria.</p>
+        <ul class="lista-oro">
+          <li><strong>Reloj de 24 horas</strong> con las horas en números romanos: una esfera dorada o un reloj de sol, el que elijas en Ajustes.</li>
+          <li><strong>Calidad y nota</strong>: de «Pésima» a «Excelente», y una línea para acordarte del café de las seis.</li>
+          <li><strong>Trayectoria</strong>: media de 7 y 30 días, barras por noche que se vuelven verdes al llegar a tu objetivo y tu horario medio.</li>
+        </ul>
+        <p class="nota">Se maneja también con el teclado, y si prefieres, escribes las horas a mano.</p>
+      </div>
+      <div class="moviles moviles--dos con-pie aparece">
+        <figure class="movil"><img src="capturas/sueno-sol.webp" width="390" height="844" alt="Sueño, anoche: un reloj de sol de 24 horas con números romanos, el tramo de las 23:40 a las 7:30 marcado en oro y 7 h 50 de 8 h en el centro; debajo, las horas y la calidad «Buena»." loading="lazy" decoding="async"><figcaption>El reloj de sol</figcaption></figure>
+        <figure class="movil"><img src="capturas/sueno-tray.webp" width="390" height="844" alt="Trayectoria del sueño: 7 h 48 de media en 7 días, calidad 3,9 de 5 y las barras de los últimos 30 días frente al objetivo de 8 horas." loading="lazy" decoding="async"><figcaption>Tu trayectoria</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CUERPO ===================== -->
+<section class="seccion" id="cuerpo" aria-labelledby="t-cuerpo">
+  <div class="contenedor">
+    <div class="bloque bloque--inverso">
+      <div class="bloque__texto aparece">
+        <span class="lapida">VI · Cuerpo</span>
         <h2 class="titulo-seccion" id="t-cuerpo">¿Cuándo llegas? <span class="oro-texto">Aurelia te lo dice.</span></h2>
         <p class="entradilla">El peso baila con el agua; la tendencia no. Aurelia calcula la media de 7 días y, con tu ritmo real de las últimas semanas, te da una fecha de llegada a tu meta.</p>
         <ul class="lista-oro">
           <li><strong>Tendencia y previsión</strong>: «Llegarías <span class="prevision-fecha">hacia el 30 de enero</span>», a tu ritmo real, o al del plan si aún hay pocos datos.</li>
-          <li><strong>Medidas</strong> de cintura, pecho, brazo… con su evolución.</li>
+          <li><strong>Tus medidas en el Hombre de Vitruvio</strong>: la lámina de Leonardo, reescalada a tu altura, con cuello, pecho, bíceps, cintura, cadera, glúteo, cuádriceps y gemelo. También hay Mujer de Vitruvio.</li>
           <li><strong>Fotos de progreso</strong> de frente, de perfil y de espaldas, para comparar antes y ahora.</li>
         </ul>
         <details class="mas"><summary>Todo lo que hace</summary>
@@ -898,19 +942,37 @@ details.mas .lista-oro{margin-top:8px}
         </ul>
         </details>
       </div>
-      <div class="moviles con-pie aparece">
-        <figure class="movil"><span class="pantalla"><img src="capturas/peso.webp" width="390" height="844" id="captura-peso" alt="Peso: actual 80,7 kg, tendencia 80,7, −0,1 kg en la semana, 66 % del camino, previsión a tu ritmo real y la gráfica de tendencia; debajo, las medidas." loading="lazy" decoding="async"><span class="prevision" aria-hidden="true"><strong id="prevision-fecha">hacia el 30 de enero<br>de 2027</strong><span id="prevision-sub">6 semanas · a tu ritmo real, -0,43 kg/semana</span></span></span><figcaption>Datos de ejemplo</figcaption></figure>
+      <div class="moviles moviles--dos con-pie aparece">
+        <figure class="movil"><span class="pantalla"><img src="capturas/peso.webp" width="390" height="844" id="captura-peso" alt="Peso: actual 80,7 kg, tendencia 80,7, −0,1 kg en la semana, 66 % del camino, previsión a tu ritmo real y la gráfica de tendencia; debajo, las medidas." loading="lazy" decoding="async"><span class="prevision" aria-hidden="true"><strong id="prevision-fecha">hacia el 30 de enero<br>de 2027</strong><span id="prevision-sub">6 semanas · a tu ritmo real, -0,43 kg/semana</span></span></span><figcaption>Tendencia y previsión</figcaption></figure>
+        <figure class="movil"><img src="capturas/vitruvio.webp" width="390" height="844" alt="Medidas sobre la lámina del Hombre de Vitruvio en sanguina, a escala de 180 cm: cuello 39, pecho 103, cadera 99, gemelo 38, bíceps 35, cintura 87, glúteo 101 y cuádriceps 58 cm." loading="lazy" decoding="async"><figcaption>Tus medidas, a lo Leonardo</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="bloque">
+      <div class="bloque__texto aparece">
+        <h3 class="titulo-seccion titulo-sub" id="t-miliarios">Piedra a piedra, <span class="oro-texto">como en las calzadas.</span></h3>
+        <p class="entradilla">Las vías romanas marcaban cada milla con una piedra. Aurelia parte tu camino al peso ideal en miliarios: uno cada 1, 2, 3 o 5 kg, cada uno con su fecha prevista a tu ritmo.</p>
+        <ul class="lista-oro">
+          <li><strong>Metas intermedias con fecha</strong>: ponle a cada miliario el día en que quieres llegar y te dice si vas a tiempo o tienes que apretar.</li>
+          <li><strong>Cuenta la tendencia</strong>, no una pesada suelta: un día de poca agua no te regala un miliario. Cada uno da 40 XP de Sabiduría.</li>
+          <li><strong>Composición</strong>: IMC, grasa corporal con tus medidas (método de la Marina de EE. UU.), masa magra, FFMI, cintura/altura y tu gasto diario, cada dato con su explicación.</li>
+        </ul>
+        <p class="nota">Son estimaciones orientativas, no un diagnóstico.</p>
+      </div>
+      <div class="moviles moviles--dos con-pie aparece">
+        <figure class="movil"><img src="capturas/miliarios.webp" width="390" height="844" alt="Miliarios: una calzada con cinco piedras, dos doradas ya alcanzadas (86 y 84 kg), la III de 82 kg como la siguiente, prevista antes de su fecha, y la estrella del peso ideal al final; debajo, la gráfica con los miliarios marcados." loading="lazy" decoding="async"><figcaption>Miliarios con fecha</figcaption></figure>
+        <figure class="movil"><img src="capturas/composicion.webp" width="390" height="844" alt="Composición: barra de IMC en 25,5, grasa corporal 16,9 % por medidas, masa magra 68,7 kg, FFMI 21,2, cintura/altura 0,48 saludable y gasto diario de 2784 kcal." loading="lazy" decoding="async"><figcaption>Composición corporal</figcaption></figure>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ===================== AVISOS ===================== -->
-<section class="seccion" id="avisos" aria-labelledby="t-avisos">
+<section class="seccion vetas" id="avisos" aria-labelledby="t-avisos">
   <div class="contenedor">
     <div class="bloque bloque--inverso">
       <div class="bloque__texto aparece">
-        <span class="lapida">VI · Avisos</span>
+        <span class="lapida">VII · Avisos</span>
         <h2 class="titulo-seccion" id="t-avisos">Te llama <span class="oro-texto">a la hora justa.</span></h2>
         <p class="entradilla">Un aviso para cada rutina o hábito a la hora que le pongas, el entreno del día con su botón «Empezar», el resumen de la noche con lo que te falta y un informe de tu semana cada domingo.</p>
         <ul class="lista-oro">
@@ -938,7 +1000,7 @@ Entreno: 3 sesiones, 192 min, 2 récords.</div></div>
   <svg class="laurel-fondo instalar__laurel" viewBox="0 0 240 240" aria-hidden="true"></svg>
   <div class="contenedor">
     <div class="cabeza-seccion centro aparece">
-      <span class="lapida">VII · Alístate</span>
+      <span class="lapida">VIII · Alístate</span>
       <h2 class="titulo-seccion" id="t-instalar">Instálala en <span class="oro-texto">un minuto.</span></h2>
       <p class="entradilla">Dos caminos. Casi todo el mundo quiere el primero: abrirla en el móvil y añadirla a la pantalla de inicio. Sin tiendas, sin cuentas y sin pagar nada.</p>
     </div>
@@ -1231,6 +1293,15 @@ Entreno: 3 sesiones, 192 min, 2 récords.</div></div>
   });
 
   var botones = [].slice.call(document.querySelectorAll("#habitos-demo .habito"));
+  var teselas = [].slice.call(document.querySelectorAll(".teselas .tesela"));
+  teselas.forEach(function (t) {
+    var txt = t.querySelector(".tesela__texto span"), antes = txt.textContent;
+    t.addEventListener("click", function () {
+      var si = t.getAttribute("aria-pressed") !== "true";
+      t.setAttribute("aria-pressed", si ? "true" : "false"); txt.textContent = si ? t.dataset.hecho : antes; pintar();
+    });
+    t._antes = antes;
+  });
   var corona = document.getElementById("corona"), cifra = document.getElementById("corona-cifra"), de = document.getElementById("corona-de"), xpHoy = document.getElementById("xp-hoy");
   var faltan = document.getElementById("faltan"), premio = document.getElementById("premio"), lluvia = document.getElementById("lluvia");
   var estabaCompleto = false, alCambiar = [];
@@ -1263,7 +1334,8 @@ Entreno: 3 sesiones, 192 min, 2 récords.</div></div>
     cifra.textContent = hechos;
     de.textContent = completo ? "Día completo" : "de " + total + " hechos";
     corona.classList.toggle("es-completa", completo);
-    demo.hechos = hechos; demo.completo = completo; demo.xp = hechos * 10 + (completo ? 25 : 0);
+    var extra = teselas.reduce(function (a, t) { return a + (t.getAttribute("aria-pressed") === "true" ? Number(t.dataset.xp) : 0); }, 0);
+    demo.hechos = hechos; demo.completo = completo; demo.xp = hechos * 10 + (completo ? 25 : 0) + extra;
     xpHoy.textContent = demo.xp;
     var primero = null;
     botones.forEach(function (b) { var si = !primero && b.getAttribute("aria-pressed") !== "true"; if (si) primero = b; b.classList.toggle("es-siguiente", si); });
@@ -1275,7 +1347,8 @@ Entreno: 3 sesiones, 192 min, 2 récords.</div></div>
     alCambiar.forEach(function (f) { f(demo); });
   }
   botones.forEach(function (b) { b.addEventListener("click", function () { parado = true; b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true"); pintar(); }); });
-  document.getElementById("reiniciar").addEventListener("click", function () { parado = true; botones.forEach(function (b) { b.setAttribute("aria-pressed", "false"); }); pintar(); });
+  document.getElementById("reiniciar").addEventListener("click", function () { parado = true; botones.forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+    teselas.forEach(function (t) { t.setAttribute("aria-pressed", "false"); t.querySelector(".tesela__texto span").textContent = t._antes; }); pintar(); });
   /* Un pequeño anticipo: se marcan solos los dos primeros, como en una mañana cualquiera. */
   var parado = false;
   pintar();
@@ -1385,7 +1458,7 @@ Entreno: 3 sesiones, 192 min, 2 récords.</div></div>
     function plazo(d) { return d < 730 ? miles(d) + (d === 1 ? " día" : " días") : "unos " + Math.round(d / 365) + " años"; }
     alCambiar.push(function (d) {
       ver.hidden = !d.xp;
-      if (!d.xp) { texto.textContent = "Marca hábitos en la tablilla de arriba y te digo en cuántos días ascenderías."; return; }
+      if (!d.xp) { texto.textContent = "Marca lo de la tablilla de arriba y te digo en cuántos días ascenderías."; return; }
       texto.innerHTML = "Con <b>" + d.xp + " XP al día</b> como hoy, serías <b>Legionario en " + plazo(dias(300, d.xp)) + "</b>, <b>Centurión en " + plazo(dias(2500, d.xp)) +
         "</b> y Emperador en " + plazo(dias(36000, d.xp)) + ".";
     });
@@ -1428,7 +1501,7 @@ Entreno: 3 sesiones, 192 min, 2 récords.</div></div>
     ["Bautismo de hierro","Termina tu primera sesión"],["Laurel de bronce","Bate un récord personal"],["Semana de legión","2 días de gimnasio en una semana"],
     ["Diario del cónsul","Registra la comida 7 días"],["Mes estoico","30 días seguidos completos"],["Veterano","50 sesiones de entreno"],["Laurel de oro","25 récords personales"],
     ["Campaña de invierno","12 semanas cumpliendo el gimnasio"],["Centuria","100 días seguidos completos"],["Pretoriano","100 sesiones de entreno"],["Gladiador","250 sesiones de entreno"],
-    ["Corona cívica","100 récords personales"],["Año de Marco Aurelio","365 días seguidos completos"],["Mil jornadas","1.000 días completos"],["Pax romana","Mantén tu peso ideal 90 días"]
+    ["Corona cívica","100 récords personales"],["Año de Marco Aurelio","365 días seguidos completos"],["Mil jornadas","1.000 días completos"],["Miliario","Alcanza tu primer hito de peso"],["Pax romana","Mantén tu peso ideal 90 días"]
   ];
   var ul = document.getElementById("coronas");
   CORONAS.forEach(function (c) {
