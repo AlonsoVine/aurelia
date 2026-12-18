@@ -5,6 +5,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Una vez al día, para ir guardando las cifras del panel oculto (GitHub olvida el tráfico a los 14 días).
+  schedule:
+    - cron: "17 4 * * *"
 
 permissions:
   contents: read
@@ -41,6 +44,12 @@ jobs:
           mkdir _site
           rsync -a --exclude .git --exclude .github --exclude .gitignore --exclude app --exclude CLAUDE.md --exclude README.md web/ _site/
           cp -r app/dist-bolsillo _site/app
+      - name: Cifras del panel oculto
+        continue-on-error: true
+        env:
+          TOKEN_TRAFICO: ${{ secrets.TOKEN_TRAFICO }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node web/.github/estadisticas.mjs _site/estadisticas.json
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

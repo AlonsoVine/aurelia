@@ -586,6 +586,20 @@ details.mas .lista-oro{margin-top:8px}
   .js .aparece.es-visible{opacity:1;transform:none}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* panel del administrador (oculto: diez toques en la nota de las capturas del pie) */
+.panel{width:min(560px,calc(100vw - 32px));max-height:calc(100vh - 48px);padding:0;border:1px solid rgba(201,164,92,.45);border-radius:var(--radio-s);background:var(--porfido-2);color:var(--hueso);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.panel::backdrop{background:rgba(16,8,12,.72)}
+.panel__cab{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 22px;border-bottom:1px solid rgba(201,164,92,.18)}
+.panel__cab h2{margin:0;font-family:var(--display);font-size:1.15rem;letter-spacing:.08em;color:var(--oro-claro)}
+.panel__cerrar{background:none;border:1px solid rgba(201,164,92,.35);border-radius:999px;color:var(--hueso);width:34px;height:34px;font-size:1.1rem;cursor:pointer}
+.panel__cuerpo{padding:18px 22px 22px;overflow:auto}
+.panel h3{margin:18px 0 10px;font-family:var(--display);font-size:.8rem;letter-spacing:.16em;color:var(--oro);text-transform:uppercase}
+.panel h3:first-child{margin-top:0}
+.panel__cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.panel__cifras li{border:1px solid rgba(201,164,92,.18);border-radius:10px;padding:10px 12px;background:rgba(255,255,255,.02)}
+.panel__cifras b{display:block;font-family:var(--display);font-size:1.6rem;color:var(--oro-claro);line-height:1.1}
+.panel__cifras span{font-size:.85rem;color:var(--hueso-2)}
+.panel__nota{margin:12px 0 0;font-size:.85rem;color:var(--hueso-3)}
 </style>
 </head>
 <body>
@@ -1109,6 +1123,7 @@ Entreno: 3 sesiones, 192 min, 2 récords.</div></div>
       <details class="pregunta"><summary>¿Dónde se guardan mis datos?</summary><div class="respuesta"><p>En la versión de bolsillo, solo en tu móvil, dentro del navegador. En la versión con servidor, solo en tu servidor. No hay cuentas ni una nube de Aurelia: nadie más que tú ve lo que apuntas.</p></div></details>
       <details class="pregunta"><summary>¿Necesito Claude para usarla?</summary><div class="respuesta"><p>No. Claude solo hace falta para analizar la foto del plato. Sin él apuntas la comida con el buscador, el código de barras (Open Food Facts) y tu recetario, y todo lo demás funciona igual.</p></div></details>
       <details class="pregunta"><summary>¿Qué pasa con la foto que hago a mi comida?</summary><div class="respuesta"><p>Se envía a la API de Claude con tu clave (o tu plan, en el servidor) para que separe los alimentos y estime gramos y macros. Tú revisas y corriges el resultado antes de guardarlo.</p></div></details>
+      <details class="pregunta"><summary>¿Aurelia cuenta algo de mí?</summary><div class="respuesta"><p>Solo cuántas veces se abren la web y la app y cuántas veces se instala, con <a href="https://www.goatcounter.com/">GoatCounter</a>: sin cookies, sin datos personales y sin seguirte por otras webs. Si tu navegador pide «No rastrear», no cuenta nada. Tus hábitos, comidas, pesos o noches nunca salen de tu móvil.</p></div></details>
       <details class="pregunta"><summary>¿Funciona sin conexión?</summary><div class="respuesta"><p>Sí para lo de cada día: marcar hábitos, entrenar o apuntar comida que ya conoces. Lo que necesita internet es lo de fuera: la foto con IA, el código de barras y las fotos de los ejercicios la primera vez.</p></div></details>
       <details class="pregunta"><summary>¿Por qué Marco Aurelio?</summary><div class="respuesta"><p>Porque fue emperador y aun así escribía cada noche para corregirse a sí mismo. Aurelia toma esa idea: hacer cada día lo que toca, sin dramas, y mirar atrás con calma. Lo de los rangos y las coronas es el toque de juego para que apetezca volver mañana.</p></div></details>
       <details class="pregunta"><summary>¿Por qué empieza en «Tirón»?</summary><div class="respuesta"><p>En latín, «tiro» era el recluta recién alistado, el que aún no había hecho nada. Todos empezamos ahí.</p></div></details>
@@ -1177,10 +1192,15 @@ Entreno: 3 sesiones, 192 min, 2 récords.</div></div>
     </div>
     <div class="pie__firma">
       <span>Hecho por <a href="https://alonsovine.com">Alonso Viñé</a> · Licencia MIT con atribución</span>
-      <span>Las capturas usan datos de ejemplo inventados.</span>
+      <span id="nota-capturas">Las capturas usan datos de ejemplo inventados.</span>
     </div>
   </div>
 </footer>
+
+<dialog class="panel" id="panel" aria-labelledby="t-panel">
+  <div class="panel__cab"><h2 id="t-panel">Tabularium</h2><button type="button" class="panel__cerrar" id="panel-cerrar" aria-label="Cerrar">×</button></div>
+  <div class="panel__cuerpo" id="panel-cuerpo"><p class="panel__nota">Cargando…</p></div>
+</dialog>
 
 <div class="barra" id="barra" inert>
   <span class="barra__marca"><img src="favicon.svg" alt="" width="34" height="34"><span><b>Aurelia</b><small>Gratis · sin cuentas</small></span></span>
@@ -1596,6 +1616,55 @@ Entreno: 3 sesiones, 192 min, 2 récords.</div></div>
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("es-visible"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -8% 0px" });
     [].forEach.call(visibles, function (v) { io.observe(v); });
   } else { [].forEach.call(visibles, function (v) { v.classList.add("es-visible"); }); }
+})();
+
+(function () {
+  "use strict";
+  /* ---------- Contador anónimo de visitas (GoatCounter, sin cookies; respeta «No rastrear») ---------- */
+  var CONTADOR = "https://aurelia-alonsovine.goatcounter.com";
+  if (location.hostname === "aurelia.alonsovine.com" && navigator.doNotTrack !== "1") {
+    new Image().src = CONTADOR + "/count?p=%2F&r=" + encodeURIComponent(document.referrer) + "&rnd=" + Math.random().toString(36).slice(2);
+  }
+
+  /* ---------- Panel del administrador: diez toques seguidos en la nota de las capturas ---------- */
+  (function () {
+    var nota = document.getElementById("nota-capturas"), panel = document.getElementById("panel"), cuerpo = document.getElementById("panel-cuerpo");
+    var toques = 0, ultimo = 0;
+    nota.addEventListener("click", function () {
+      var ahora = Date.now(); toques = ahora - ultimo < 1200 ? toques + 1 : 1; ultimo = ahora;
+      if (toques >= 10) { toques = 0; abrir(); }
+    });
+    document.getElementById("panel-cerrar").addEventListener("click", function () { panel.close(); });
+    panel.addEventListener("click", function (e) { if (e.target === panel) panel.close(); });
+    function num(n) { return n == null ? "—" : typeof n === "number" ? n.toLocaleString("es-ES") : String(n).replace(/,/g, "."); }
+    function cifras(lista) { return '<ul class="panel__cifras">' + lista.map(function (c) { return "<li><b>" + num(c[1]) + "</b><span>" + c[0] + "</span></li>"; }).join("") + "</ul>"; }
+    function goat(ruta) {
+      return fetch(CONTADOR + "/counter/" + (ruta === "TOTAL" ? "TOTAL" : encodeURIComponent(ruta)) + ".json", { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : r.status === 404 ? { count: 0, count_unique: 0 } : null; }).catch(function () { return null; });
+    }
+    function abrir() {
+      cuerpo.innerHTML = '<p class="panel__nota">Cargando…</p>';
+      panel.showModal();
+      Promise.all([goat("/app/instalada"), goat("/app/"), goat("/"), fetch("estadisticas.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })])
+        .then(function (r) {
+          var ins = r[0], app = r[1], web = r[2], gh = r[3], h = "";
+          h += "<h3>La app</h3>";
+          h += ins || app ? cifras([["instalaciones", ins && ins.count], ["aperturas de la app", app && app.count], ["visitas a la web", web && web.count], ["visitantes únicos de la web", web && web.count_unique]])
+            : '<p class="panel__nota">El contador aún no responde: falta crear el sitio «aurelia-alonsovine» en GoatCounter y activar en sus ajustes los contadores públicos.</p>';
+          h += "<h3>El código en GitHub</h3>";
+          if (gh) {
+            h += cifras([["estrellas", gh.estrellas], ["forks", gh.forks], ["seguidores", gh.seguidores]]);
+            if (gh.trafico) {
+              h += cifras([["visitas al repo", gh.totales.visitas], ["clones", gh.totales.clones]]);
+              var desde = Object.keys(gh.visitas).sort()[0];
+              h += '<p class="panel__nota">Acumulado desde el ' + (desde ? new Date(desde).toLocaleDateString("es-ES") : "—") + ".</p>";
+            } else h += '<p class="panel__nota">Visitas y clones del repo: falta el secreto TOKEN_TRAFICO en el repo de la web.</p>';
+            h += '<p class="panel__nota">Actualizado el ' + new Date(gh.actualizado).toLocaleString("es-ES", { dateStyle: "medium", timeStyle: "short" }) + ".</p>";
+          } else h += '<p class="panel__nota">Aún no hay estadisticas.json: aparece con el siguiente despliegue.</p>';
+          cuerpo.innerHTML = h;
+        });
+    }
+  })();
 })();
 </script>
 </body>
