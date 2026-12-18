@@ -1267,7 +1267,7 @@ Entreno: 3 sesiones, 192 min, 2 récords.</div></div>
   }
   /* Pares de hojas (una hacia fuera, otra hacia dentro), de abajo arriba y alternando ramas, como Corona.jsx */
   var PARES = (function () {
-    var porLado = 6, lista = [];
+    var porLado = 9, lista = [];
     for (var k = 0; k < porLado; k++) [1, -1].forEach(function (s) {
       var t = k / (porLado - 1), ang = 90 + s * (DESDE + 6 + t * (HASTA - DESDE - 10)), esc = 1 - t * .42;
       var par = [1, -1].map(function (fuera) {
