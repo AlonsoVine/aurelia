@@ -603,6 +603,19 @@ details.mas .lista-oro{margin-top:8px}
 /* panel del administrador (oculto: diez toques en la nota de las capturas del pie) */
 .panel{width:min(560px,calc(100vw - 32px));max-height:calc(100vh - 48px);padding:0;border:1px solid rgba(201,164,92,.45);border-radius:var(--radio-s);background:var(--porfido-2);color:var(--hueso);box-shadow:0 30px 80px rgba(0,0,0,.6)}
 .panel::backdrop{background:rgba(16,8,12,.72)}
+/* visor: las capturas a tamaño de móvil real */
+.lupa{display:block;width:100%;padding:0;border:0;background:none;border-radius:30px;cursor:zoom-in;position:relative;color:inherit}
+.lupa::after{content:"";position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:50%;opacity:0;transform:scale(.8);transition:opacity .2s,transform .2s;
+  background:#c9a45c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2322121a' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6'/%3E%3Cpath d='M15 15l5 5M10.5 8v5M8 10.5h5'/%3E%3C/svg%3E") center/18px no-repeat;box-shadow:0 6px 16px rgba(0,0,0,.5)}
+.lupa:hover::after,.lupa:focus-visible::after{opacity:1;transform:none}
+@media (hover:none){.lupa::after{opacity:.9;transform:none;width:28px;height:28px;background-size:15px}}
+.visor{padding:0;border:0;background:none;max-width:none;max-height:none;overflow:visible}
+.visor::backdrop{background:rgba(16,8,12,.88);backdrop-filter:blur(4px)}
+.visor[open]{display:grid;justify-items:center;gap:12px}
+.visor img{display:block;height:min(calc(100vh - 150px),844px);width:auto;max-width:calc(100vw - 24px);object-fit:contain;border-radius:28px;box-shadow:0 0 0 8px #2a1620,0 0 0 9px rgba(201,164,92,.45),0 40px 90px rgba(0,0,0,.7)}
+.visor__pie{order:2;margin:6px 0 0;color:var(--hueso-2);font-size:.95rem;text-align:center}
+.visor__cerrar{order:3;width:48px;height:48px;border-radius:50%;border:1px solid rgba(201,164,92,.5);background:rgba(34,18,26,.9);color:var(--oro-claro);font:400 1.8rem/1 var(--texto);cursor:pointer}
+@media (min-width:700px){.visor__cerrar{position:fixed;top:14px;right:14px}.visor img{height:min(86vh,844px)}}
 .panel__cab{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 22px;border-bottom:1px solid rgba(201,164,92,.18)}
 .panel__cab h2{margin:0;font-family:var(--display);font-size:1.15rem;letter-spacing:.08em;color:var(--oro-claro)}
 .panel__cerrar{background:none;border:1px solid rgba(201,164,92,.35);border-radius:999px;color:var(--hueso);width:34px;height:34px;font-size:1.1rem;cursor:pointer}
@@ -1216,6 +1229,11 @@ Entreno: 3 sesiones, 192 min, 2 récords.</div></div>
   </div>
 </footer>
 
+<dialog class="visor" id="visor" aria-label="Captura ampliada">
+  <button type="button" class="visor__cerrar" id="visor-cerrar" aria-label="Cerrar">×</button>
+  <img id="visor-img" alt="">
+  <p class="visor__pie" id="visor-pie"></p>
+</dialog>
 <dialog class="panel" id="panel" aria-labelledby="t-panel">
   <div class="panel__cab"><h2 id="t-panel">Tabularium</h2><button type="button" class="panel__cerrar" id="panel-cerrar" aria-label="Cerrar">×</button></div>
   <div class="panel__cuerpo" id="panel-cuerpo"><p class="panel__nota">Cargando…</p></div>
@@ -1563,6 +1581,20 @@ Entreno: 3 sesiones, 192 min, 2 récords.</div></div>
     document.getElementById("cita-texto").textContent = c[0].replace(/«/g, "“").replace(/»/g, "”");
     document.getElementById("cita-libro").textContent = c[1];
     document.getElementById("cita-nota").textContent = "La de hoy: la misma que te enseña la app. Mañana, otra. Traducción propia.";
+  })();
+
+  /* ---------- Visor: toca una captura y se ve a tamaño de móvil ---------- */
+  (function () {
+    var visor = document.getElementById("visor"), img = document.getElementById("visor-img"), pie = document.getElementById("visor-pie");
+    if (!visor.showModal) return;
+    [].forEach.call(document.querySelectorAll(".movil img"), function (im) {
+      var cap = im.closest(".movil").querySelector("figcaption"), nombre = cap ? cap.textContent.trim() : "captura";
+      var b = document.createElement("button"); b.type = "button"; b.className = "lupa"; b.setAttribute("aria-label", "Ampliar: " + nombre);
+      im.parentNode.insertBefore(b, im); b.appendChild(im);
+      b.addEventListener("click", function () { img.src = im.currentSrc || im.src; img.alt = im.alt; pie.textContent = nombre; visor.showModal(); });
+    });
+    document.getElementById("visor-cerrar").addEventListener("click", function () { visor.close(); });
+    visor.addEventListener("click", function (e) { if (e.target === visor) visor.close(); });
   })();
 
   /* ---------- Coronas (las de la app, con su condición) en un friso ---------- */
