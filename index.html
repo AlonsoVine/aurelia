@@ -426,6 +426,12 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 .corona-logro b{font-family:var(--display);font-weight:600;color:var(--oro-claro);font-size:1rem;line-height:1.2;letter-spacing:.02em}
 .corona-logro span{font-size:.9rem;line-height:1.3;color:var(--hueso-3)}
 @media (max-width:860px){.friso__flechas{display:none}}
+.familias{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.familias button{min-height:40px;padding:6px 16px;border-radius:999px;border:1px solid var(--vena-fuerte);background:rgba(255,255,255,.02);color:var(--hueso-2,#d8ccb8);font:600 .95rem/1 var(--texto);cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+.familias button:hover{border-color:var(--oro)}
+.familias button[aria-pressed="true"]{border-color:var(--oro);background:color-mix(in srgb,var(--oro) 16%,transparent);color:var(--oro-claro)}
+.corona-logro[hidden]{display:none}
+@media (min-width:901px){.honores__rejilla{align-items:start}.honores__rejilla > .columna{position:sticky;top:96px}}
 
 /* ============ cita ============ */
 .cita{padding:clamp(80px,11vw,140px) 0;text-align:center;overflow:hidden}
@@ -837,6 +843,10 @@ details.mas .lista-oro{margin-top:8px}
         <button type="button" id="friso-despues" aria-label="Más coronas" aria-controls="coronas">›</button>
       </div>
     </div>
+    <div class="familias" role="group" aria-label="Ver coronas de">
+      <button type="button" aria-pressed="true" data-f="">Todas</button><button type="button" aria-pressed="false" data-f="c">Constancia</button><button type="button" aria-pressed="false" data-f="e">Entreno</button><button type="button" aria-pressed="false" data-f="p">Peso y medidas</button><button type="button" aria-pressed="false" data-f="s">Sueño</button>
+      <span class="sr" id="familias-cuenta" aria-live="polite"></span>
+    </div>
     <ul class="coronas" id="coronas" tabindex="0" aria-labelledby="t-coronas"></ul>
   </div>
 </section>
@@ -879,9 +889,9 @@ details.mas .lista-oro{margin-top:8px}
   <div class="contenedor">
     <svg class="cita__laurel" viewBox="0 0 48 48" aria-hidden="true"><use href="#laurel"/></svg>
     <figure>
-      <blockquote><p>El universo es cambio; la vida, opinión.</p></blockquote>
-      <figcaption>Marco Aurelio, <cite>Meditaciones</cite>, IV, 3</figcaption>
-      <p class="cita__nota">Traducción propia.</p>
+      <blockquote><p id="cita-texto">El universo es cambio; la vida, opinión.</p></blockquote>
+      <figcaption>Marco Aurelio, <cite>Meditaciones</cite>, <span id="cita-libro">IV, 3</span></figcaption>
+      <p class="cita__nota" id="cita-nota">Traducción propia.</p>
     </figure>
   </div>
 </section>
@@ -1529,6 +1539,16 @@ Entreno: 3 sesiones, 192 min, 2 récords.</div></div>
     elegir(0);
   })();
 
+  /* ---------- La cita de hoy: la misma que enseña la app (servidor/citas.mjs), con su día que acaba a las 4:00 ---------- */
+  (function () {
+    var C = [["Al amanecer, dite a ti mismo: hoy me cruzaré con el entrometido, el ingrato, el soberbio. Nada de eso puede dañarme.","II, 1"],["Tienes poder sobre tu mente, no sobre lo que ocurre fuera. Date cuenta de esto y encontrarás la fuerza.","VI, 8"],["La felicidad de tu vida depende de la calidad de tus pensamientos.","V, 16"],["No pierdas más tiempo discutiendo cómo debe ser un hombre bueno. Sé uno.","X, 16"],["Haz cada cosa como si fuera la última de tu vida, sin prisa, sin fingir y sin queja.","II, 5"],["Lo que se interpone en el camino se convierte en el camino.","V, 20"],["Muy poco hace falta para vivir una vida feliz; todo está dentro de ti, en tu manera de pensar.","VII, 67"],["Si no es correcto, no lo hagas; si no es verdad, no lo digas.","XII, 17"],["Por la mañana, cuando te cueste levantarte, piensa: me levanto para hacer el trabajo de un ser humano.","V, 1"],["Pierdes solo el momento presente: nadie pierde una vida distinta de la que vive.","II, 14"],["Retírate a ti mismo. No hay lugar más tranquilo que tu propia alma.","IV, 3"],["La mejor venganza es no parecerse a quien te hizo daño.","VI, 6"],["El alma se tiñe del color de sus pensamientos.","V, 16"],["Acepta sin orgullo, suelta sin apego.","VIII, 33"],["Cuida de no endurecerte: la bondad es invencible si es sincera.","XI, 18"],["Concéntrate en lo que tienes delante: la tarea, la idea, la persona.","VIII, 22"],["Nada le ocurre a nadie que no esté hecho para soportarlo.","V, 18"],["Mira hacia dentro. Dentro está la fuente del bien, y brotará siempre si sigues cavando.","VII, 59"],["Lo que no es bueno para la colmena no es bueno para la abeja.","VI, 54"],["Empieza ya a vivir, y cuenta cada día como una vida aparte.","VII, 69"],["No actúes como si fueras a vivir diez mil años. Mientras vives y puedes, sé bueno.","IV, 17"],["Las cosas no tocan el alma: las molestias nacen solo de la opinión que llevamos dentro.","IV, 3"],["Si algo es posible para otro y propio del ser humano, piensa que también está a tu alcance.","VI, 19"],["Mantente sencillo, bueno, puro, serio, sin afectación, amigo de la justicia y firme en tu deber.","VI, 30"],["Cada día, deshazte de una opinión que te estorba.","XII, 25"],["Que nada te aparte del camino recto: sigue tu propia naturaleza.","V, 3"],["El arte de vivir se parece más a la lucha que a la danza: hay que estar firme ante lo inesperado.","VII, 61"],["Cuando te despiertes, recuerda el privilegio de estar vivo: respirar, pensar, disfrutar, amar.","V, 1"],["Ama solo lo que te sucede y lo que el destino teje para ti.","VII, 57"],["Una vida dedicada a lo que importa es breve, pero no le falta nada.","IV, 32"],["Sé como el promontorio contra el que rompen las olas: firme, mientras el agua se calma a su alrededor.","IV, 49"],["Recuerda cuánto tiempo llevas aplazándolo. Tu tiempo tiene un límite: si no lo usas para aclararte, pasará, y tú con él.","II, 4"],["Date tiempo para aprender algo bueno y deja de dar vueltas sin rumbo.","II, 7"],["Puedes salir de la vida ahora mismo: que eso guíe lo que haces, dices y piensas.","II, 11"],["La vida es breve y su sustancia fluye como un río. ¿Qué puede guiarnos? Solo una cosa: la filosofía.","II, 17"],["No gastes lo que te queda de vida pensando en lo que hacen los demás, salvo que sea por el bien común.","III, 4"],["Hay que estar derecho, no que te enderecen.","III, 5"],["No tengas nunca por ventajoso lo que te obligue a romper tu palabra o a perder el respeto por ti mismo.","III, 7"],["Cada uno vive solo este instante; lo demás ya pasó o es incierto.","III, 10"],["Si haces lo que tienes delante con empeño, firmeza y calma, sin esperar ni temer nada, vivirás feliz.","III, 12"],["Quita la opinión y desaparece el «me han hecho daño»; quita el «me han hecho daño» y desaparece el daño.","IV, 7"],["Cuánto tiempo gana quien no mira lo que dijo, hizo o pensó el vecino, sino solo lo que hace él.","IV, 18"],["Haz poco, si quieres estar en paz. Mejor aún: haz lo necesario.","IV, 24"],["Ante cada cosa pregúntate: ¿es necesaria? Quitando lo innecesario ganarás calma.","IV, 24"],["Lo que te daña no está en la mente de otro: está en la parte de ti que opina sobre ello.","IV, 39"],["¿Naciste para quedarte a gusto bajo las mantas? Mira a las hormigas y a las abejas: cada una hace su trabajo.","V, 1"],["Muestra lo que depende de ti: sinceridad, dignidad, aguante, sencillez, poca queja.","V, 5"],["Haz el bien y sigue adelante, como la vid que vuelve a dar uva en su temporada sin pedir nada.","V, 6"],["Si no siempre actúas según tus principios, no te desanimes: cuando caigas, vuelve, y alégrate si la mayor parte de lo que haces es digno.","V, 9"],["Cumple con tu deber, tengas frío o calor, sueño o descanso.","VI, 2"],["Si alguien me demuestra que me equivoco, cambiaré con gusto: busco la verdad, y la verdad nunca dañó a nadie.","VI, 21"],["Cuando quieras alegrarte, piensa en las virtudes de quienes viven contigo.","VI, 48"],["¿Me basta mi inteligencia para esto? Si basta, la uso; si no, dejo la tarea a quien la haga mejor.","VII, 5"],["No te avergüence pedir ayuda: tienes una tarea, como el soldado en el asalto; si no puedes subir solo, que otro te ayude.","VII, 7"],["No te inquiete el futuro: llegarás a él, si llegas, con la misma razón que usas para el presente.","VII, 8"],["Es propio del ser humano querer incluso a los que tropiezan.","VII, 22"],["Es absurdo no huir de tu propia maldad, que se puede, y querer huir de la ajena, que no se puede.","VII, 71"],["Lo primero, no te alteres. Lo segundo, mira el asunto de frente y haz lo que debes.","VIII, 5"],["No te agobies imaginando toda tu vida de golpe. Ante cada cosa pregúntate: ¿qué hay aquí de insoportable?","VIII, 36"],["Si te aflige algo de fuera, no es eso lo que te perturba, sino tu juicio sobre ello; y ese juicio puedes borrarlo ahora.","VIII, 47"],["No seas descuidado en lo que haces, confuso en lo que dices ni errático en lo que piensas.","VIII, 51"],["Las personas existen unas para otras: enséñales o tenles paciencia.","VIII, 59"],["Quien obra mal, obra mal contra sí mismo.","IX, 4"],["A menudo se comete una injusticia no haciendo nada.","IX, 5"],["Basta con tu juicio de ahora, tu acción de ahora por el bien común y tu disposición de ahora a aceptar lo que venga.","IX, 6"],["No esperes la república perfecta: conténtate con avanzar un poco y no lo tengas por poca cosa.","IX, 29"],["Cuando te ofenda la desvergüenza de alguien, pregúntate: ¿puede no haber desvergonzados en el mundo? No pidas lo imposible.","IX, 42"],["Lo que te ocurre, o puedes soportarlo o no. Si puedes, no te quejes; si no, tampoco: pasará.","X, 3"],["Nos queremos más que a nadie y, aun así, damos más valor a la opinión ajena que a la nuestra.","XII, 4"],["No temas acabar; teme no haber empezado nunca a vivir de verdad.","XII, 1"],["Date cuenta de que tienes dentro algo más fuerte que lo que te mueve como a una marioneta.","XII, 19"]];
+    var h = new Date(Date.now() - 4 * 36e5), dia = Math.floor(Date.UTC(h.getFullYear(), h.getMonth(), h.getDate(), 12) / 864e5);
+    var c = C[(dia * 37) % C.length];
+    document.getElementById("cita-texto").textContent = c[0].replace(/«/g, "“").replace(/»/g, "”");
+    document.getElementById("cita-libro").textContent = c[1];
+    document.getElementById("cita-nota").textContent = "La de hoy: la misma que te enseña la app. Mañana, otra. Traducción propia.";
+  })();
+
   /* ---------- Coronas (las de la app, con su condición) en un friso ---------- */
   var CORONAS = [
     ["Primer paso","Marca tu primer hábito"],["Día perfecto","Completa todo lo de un día"],["Corona de siete días","7 días seguidos completos"],
@@ -1537,9 +1557,10 @@ Entreno: 3 sesiones, 192 min, 2 récords.</div></div>
     ["Campaña de invierno","12 semanas cumpliendo el gimnasio"],["Centuria","100 días seguidos completos"],["Pretoriano","100 sesiones de entreno"],["Gladiador","250 sesiones de entreno"],
     ["Corona cívica","100 récords personales"],["Año de Marco Aurelio","365 días seguidos completos"],["Mil jornadas","1.000 días completos"],["Miliario","Alcanza tu primer hito de peso"],["Pax romana","Mantén tu peso ideal 90 días"],["Escala","7 días cumpliendo tus dominadas"],["Corona mural","100 días cumpliendo tus dominadas"],["Hombre de Vitruvio","Mide las 8 zonas de tu cuerpo"],["Cíngulo","Baja 5 cm de cintura desde tu primera medida"],["Votum","Cumple tu primera meta"],["Primera vigilia","Apunta tu primera noche"],["Sueño de Morfeo","7 noches seguidas durmiendo tu objetivo"],["Paz de Hipnos","30 noches seguidas durmiendo tu objetivo"],["Doble corona","Consigue todas las demás coronas",1]
   ];
+  var FAMILIA = {"Primer paso":"c","Día perfecto":"c","Corona de siete días":"c","Mes estoico":"c","Centuria":"c","Año de Marco Aurelio":"c","Mil jornadas":"c","Diario del cónsul":"c","Bautismo de hierro":"e","Laurel de bronce":"e","Semana de legión":"e","Veterano":"e","Laurel de oro":"e","Campaña de invierno":"e","Pretoriano":"e","Gladiador":"e","Corona cívica":"e","Escala":"e","Corona mural":"e","Miliario":"p","Pax romana":"p","Hombre de Vitruvio":"p","Cíngulo":"p","Votum":"p","Primera vigilia":"s","Sueño de Morfeo":"s","Paz de Hipnos":"s","Doble corona":"t"};
   var ul = document.getElementById("coronas");
   CORONAS.forEach(function (c) {
-    var li = document.createElement("li"); li.className = "corona-logro";
+    var li = document.createElement("li"); li.className = "corona-logro"; li.dataset.familia = FAMILIA[c[0]] || "t";
     if (c[2]) li.className += " corona-logro--doble";
     li.innerHTML = '<span class="corona-logro__medallon"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#laurel"/>' + (c[2] ? '<use href="#laurel" transform="translate(24 23) scale(.5) translate(-24 -24)"/>' : "") + '</svg></span><b><span class="sr">Corona </span>' + c[0] + '</b><span><span class="sr">: </span>' + c[1] + "</span>";
     ul.appendChild(li);
@@ -1551,6 +1572,15 @@ Entreno: 3 sesiones, 192 min, 2 récords.</div></div>
     antes.addEventListener("click", function () { ul.scrollBy({ left: -paso(), behavior: reducido ? "auto" : "smooth" }); });
     despues.addEventListener("click", function () { ul.scrollBy({ left: paso(), behavior: reducido ? "auto" : "smooth" }); });
     ul.addEventListener("scroll", estado, { passive: true }); estado();
+    [].forEach.call(document.querySelectorAll(".familias button"), function (b, _, todos) {
+      b.addEventListener("click", function () {
+        [].forEach.call(document.querySelectorAll(".familias button"), function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        var f = b.dataset.f, n = 0;
+        [].forEach.call(ul.children, function (li) { var si = !f || li.dataset.familia === f || li.dataset.familia === "t"; li.hidden = !si; if (si) n++; });
+        ul.scrollLeft = 0; estado();
+        document.getElementById("familias-cuenta").textContent = n + (n === 1 ? " corona" : " coronas");
+      });
+    });
   })();
 
   /* ---------- La previsión del peso: siempre unos 4 meses por delante del día de la visita ---------- */
