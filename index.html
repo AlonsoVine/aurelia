@@ -238,6 +238,7 @@ section{position:relative}
   .hero__acciones{margin-top:22px;gap:10px}
   .hero__acciones > *{width:100%}
   .cta .boton,.hero__acciones > .boton{width:100%}
+  .hero .hero__acciones{display:grid}.hero .cta{display:contents}.hero .cta__nota{order:3;text-align:center}
 }
 
 /* ============ res gestae: hechos comprobables ============ */
@@ -436,9 +437,9 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 @media (min-width:901px){.honores__rejilla{align-items:start}.honores__rejilla > .columna{position:sticky;top:96px}}
 
 /* ============ cita ============ */
-.cita{padding:clamp(80px,11vw,140px) 0;text-align:center;overflow:hidden}
+.cita{padding:clamp(64px,8vw,110px) 0;text-align:center;overflow:hidden}
 .cita figure{margin:0 auto;max-width:900px}
-.cita blockquote{margin:0;font-family:var(--display);font-size:clamp(1.9rem,4.6vw,3.6rem);line-height:1.18;color:var(--hueso);font-weight:500}
+.cita blockquote{margin:0;font-family:var(--display);font-size:clamp(1.6rem,3.4vw,2.7rem);line-height:1.22;text-wrap:balance;color:var(--hueso);font-weight:500}
 .cita blockquote p::before,.cita blockquote p::after{color:var(--oro)}
 .cita blockquote p::before{content:"«"}
 .cita blockquote p::after{content:"»"}
@@ -717,7 +718,7 @@ details.mas .lista-oro{margin-top:8px}
           <li><strong>Hábitos con cantidad</strong>: 8 vasos de agua, 10.000 pasos. En días concretos o «3 veces por semana».</li>
           <li><strong>Suplementos con existencias</strong>: cada toma descuenta una y te avisa cuando quedan pocas.</li>
         </ul>
-        <details class="mas"><summary>Todo lo que hace</summary>
+        <details class="mas"><summary>Todo lo que hace en el día</summary>
         <ul class="lista-oro">
           <li><strong>Racha y semana de lunes a domingo</strong>, con una barra por día que se vuelve verde pátina al completarlo.</li>
           <li><strong>Lluvia de laurel</strong>: al completar el día caen hojas doradas por la pantalla.</li>
@@ -866,7 +867,7 @@ details.mas .lista-oro{margin-top:8px}
           <li><strong>Un plan hecho para ti</strong>: respondes seis preguntas (objetivo, nivel, días, tiempo, dónde entrenas y lesiones) y Claude te propone un plan que corriges antes de guardarlo.</li>
           <li><strong>Sesión en vivo</strong> con el peso y las repeticiones de la última vez y un descanso con cuenta atrás que avisa al terminar.</li>
         </ul>
-        <details class="mas"><summary>Todo lo que hace</summary>
+        <details class="mas"><summary>Todo lo que hace en el entreno</summary>
         <ul class="lista-oro">
           <li><strong>Planes que rotan por semanas</strong>: por músculos o en superseries, cada plan las semanas que digas.</li>
           <li><strong>Progresión</strong>: si completas todas las repeticiones, te propone subir (2,5 kg por defecto, configurable) y te avisa si llevas semanas estancado.</li>
@@ -911,7 +912,7 @@ details.mas .lista-oro{margin-top:8px}
           <li><strong>Buscador</strong> con lo que ya has comido antes, tus favoritos y tus alimentos propios.</li>
           <li><strong>Recetario</strong> de tus platos con sus raciones, para apuntar una comida entera de un toque.</li>
         </ul>
-        <details class="mas"><summary>Todo lo que hace</summary>
+        <details class="mas"><summary>Todo lo que hace en la comida</summary>
         <ul class="lista-oro">
           <li><strong>Objetivos de calorías y macros</strong> calculados con tu perfil y el ritmo que elijas, y editables a mano.</li>
           <li><strong>Descríbelo con palabras</strong>: «dos huevos fritos con patatas» y Claude lo desglosa igual que con una foto.</li>
@@ -964,7 +965,7 @@ details.mas .lista-oro{margin-top:8px}
           <li><strong>Tus medidas en el Hombre de Vitruvio</strong>: la lámina de Leonardo, reescalada a tu altura, con cuello, pecho, bíceps, cintura, cadera, glúteo, cuádriceps y gemelo. También hay Mujer de Vitruvio.</li>
           <li><strong>Fotos de progreso</strong> de frente, de perfil y de espaldas, para comparar antes y ahora.</li>
         </ul>
-        <details class="mas"><summary>Todo lo que hace</summary>
+        <details class="mas"><summary>Todo lo que hace con tu cuerpo</summary>
         <ul class="lista-oro">
           <li><strong>Aviso para pesarte</strong> cada tantos días como elijas (30 por defecto), en ayunas.</li>
           <li><strong>Metas</strong> con su barra: un peso, días de gimnasio a la semana, proteína, hábitos o lo que quieras.</li>
