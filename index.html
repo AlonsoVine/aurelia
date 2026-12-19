@@ -506,6 +506,7 @@ pre code{background:none;padding:0;color:inherit;font-size:inherit}
 .modos-ia{display:grid;gap:10px;margin:20px 0 0;padding:0;list-style:none}
 .modos-ia li{display:grid;grid-template-columns:86px 1fr;gap:12px;align-items:baseline;font-size:.97rem;line-height:1.45}
 .modos-ia li > code{justify-self:start}
+.mas--docker{margin-top:18px}
 .comparar{width:100%;border-collapse:collapse;margin-top:56px;font-size:1rem}
 .comparar caption{text-align:left;font-family:var(--display);color:var(--hueso);font-size:1.3rem;margin-bottom:14px}
 .comparar th,.comparar td{padding:14px 12px;border-bottom:1px solid rgba(227,201,142,.1);text-align:left;vertical-align:top;line-height:1.4}
@@ -1101,6 +1102,7 @@ Entreno: 3 sesiones, 192 min, 2 récords.</div></div>
         <span class="camino__etiqueta">PARA AVANZADOS</span>
         <h3 id="t-servidor">Servidor en casa</h3>
         <p>Si tienes un ordenador o un NAS siempre encendido, Aurelia corre en <strong>Docker</strong> y te da avisos push completos, con el móvil bloqueado, y el informe semanal.</p>
+        <details class="mas mas--docker"><summary>Ver el docker-compose.yml y los modos de IA</summary>
         <div class="codigo">
           <button class="copiar" type="button" data-copiar="compose">Copiar</button>
 <pre id="compose"><code><span class="c"># docker-compose.yml</span>
@@ -1121,6 +1123,7 @@ Entreno: 3 sesiones, 192 min, 2 récords.</div></div>
           <li><code>api</code><span>Con tu <code>ANTHROPIC_API_KEY</code>. Unos céntimos por foto.</span></li>
           <li><code>claude</code><span>Con tu plan de Claude: imagen <code>ghcr.io/alonsovine/aurelia:claude</code> y <code>CLAUDE_CODE_OAUTH_TOKEN</code>, que sacas con <code>claude setup-token</code>.</span></li>
         </ul>
+        </details>
         <p class="nota">Sin <code>AURELIA_IA</code> elige solo («auto»). Para usarla desde el móvil, entra por tu red privada o una VPN como Tailscale y añádela a la pantalla de inicio. Todo lo demás, en el <a href="https://github.com/AlonsoVine/aurelia-app">repositorio</a>.</p>
       </article>
     </div>
