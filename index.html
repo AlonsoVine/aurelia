@@ -273,6 +273,12 @@ section{position:relative}
 .bloque{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,88px);align-items:center}
 .bloque--inverso .bloque__texto{order:2}
 .bloque + .bloque{margin-top:clamp(72px,9vw,120px)}
+@media (min-width:1100px){
+  .bloque{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr)}
+  .bloque--inverso{grid-template-columns:minmax(0,1.14fr) minmax(0,.86fr)}
+  .bloque .moviles--dos .movil{width:min(54%,320px)}
+  .bloque .moviles--dos .movil + .movil{margin-left:-5%}
+}
 .lista-oro{display:grid;gap:14px;margin:26px 0 0;padding:0;list-style:none}
 .lista-oro li{position:relative;padding-left:30px}
 .lista-oro li::before{content:"";position:absolute;left:4px;top:.55em;width:9px;height:9px;transform:rotate(45deg);border:1.5px solid var(--oro)}
