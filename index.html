@@ -89,6 +89,14 @@ strong{color:var(--hueso);font-weight:700}
 .hero__rejilla > *,.bloque > *,.caminos > *,.honores__rejilla > *{min-width:0}
 section{position:relative}
 .seccion{padding:clamp(72px,10vw,128px) 0}
+/* numeral romano tallado detrás de cada sección, como en un friso */
+.seccion[data-numeral]{position:relative;overflow-x:clip}
+.seccion[data-numeral]::before{content:attr(data-numeral);position:absolute;top:clamp(10px,3vw,40px);left:max(0px,calc((100% - var(--max)) / 2 - 40px));z-index:0;pointer-events:none;
+  font:600 clamp(9rem,22vw,20rem)/1 var(--display);letter-spacing:-.02em;color:transparent;-webkit-text-stroke:1.5px rgba(227,201,142,.09);
+  background:linear-gradient(180deg,rgba(240,216,156,.07),rgba(138,106,46,0) 85%);-webkit-background-clip:text;background-clip:text}
+.seccion[data-lado="d"]::before{left:auto;right:max(0px,calc((100% - var(--max)) / 2 - 40px))}
+.seccion[data-lado="c"]::before{left:50%;transform:translateX(-50%)}
+.seccion[data-numeral] > .contenedor{position:relative;z-index:1}
 .vetas{background-image:radial-gradient(120% 80% at 50% 0%,var(--porfido-2),var(--porfido) 70%)}
 
 /* rótulos tipo lápida */
@@ -731,7 +739,7 @@ details.mas .lista-oro{margin-top:8px}
 </section>
 
 <!-- ===================== EL DÍA ===================== -->
-<section class="seccion" id="dia" aria-labelledby="t-dia">
+<section class="seccion" id="dia" data-numeral="I" data-lado="i" aria-labelledby="t-dia">
   <div class="contenedor">
     <div class="bloque">
       <div class="bloque__texto aparece">
@@ -765,7 +773,7 @@ details.mas .lista-oro{margin-top:8px}
 </section>
 
 <!-- ===================== HONORES ===================== -->
-<section class="seccion honores" id="honores" aria-labelledby="t-honores">
+<section class="seccion honores" id="honores" data-numeral="II" data-lado="c" aria-labelledby="t-honores">
   <div class="contenedor">
     <div class="cabeza-seccion centro aparece">
       <span class="lapida">II · Cursus honorum</span>
@@ -881,7 +889,7 @@ details.mas .lista-oro{margin-top:8px}
 </section>
 
 <!-- ===================== ENTRENO ===================== -->
-<section class="seccion vetas" id="entreno" aria-labelledby="t-entreno">
+<section class="seccion vetas" id="entreno" data-numeral="III" data-lado="i" aria-labelledby="t-entreno">
   <div class="contenedor">
     <div class="bloque">
       <div class="bloque__texto aparece">
@@ -926,7 +934,7 @@ details.mas .lista-oro{margin-top:8px}
 </section>
 
 <!-- ===================== COMIDA ===================== -->
-<section class="seccion" id="comida" aria-labelledby="t-comida">
+<section class="seccion" id="comida" data-numeral="IV" data-lado="d" aria-labelledby="t-comida">
   <div class="contenedor">
     <div class="bloque bloque--inverso">
       <div class="bloque__texto aparece">
@@ -956,7 +964,7 @@ details.mas .lista-oro{margin-top:8px}
 </section>
 
 <!-- ===================== SUEÑO ===================== -->
-<section class="seccion vetas" id="sueno" aria-labelledby="t-sueno">
+<section class="seccion vetas" id="sueno" data-numeral="V" data-lado="i" aria-labelledby="t-sueno">
   <div class="contenedor">
     <div class="bloque">
       <div class="bloque__texto aparece">
@@ -979,7 +987,7 @@ details.mas .lista-oro{margin-top:8px}
 </section>
 
 <!-- ===================== CUERPO ===================== -->
-<section class="seccion" id="cuerpo" aria-labelledby="t-cuerpo">
+<section class="seccion" id="cuerpo" data-numeral="VI" data-lado="d" aria-labelledby="t-cuerpo">
   <div class="contenedor">
     <div class="bloque bloque--inverso">
       <div class="bloque__texto aparece">
@@ -1024,7 +1032,7 @@ details.mas .lista-oro{margin-top:8px}
 </section>
 
 <!-- ===================== AVISOS ===================== -->
-<section class="seccion vetas" id="avisos" aria-labelledby="t-avisos">
+<section class="seccion vetas" id="avisos" data-numeral="VII" data-lado="d" aria-labelledby="t-avisos">
   <div class="contenedor">
     <div class="bloque bloque--inverso">
       <div class="bloque__texto aparece">
@@ -1052,7 +1060,7 @@ Entreno: 3 sesiones, 192 min, 2 récords.</div></div>
 </section>
 
 <!-- ===================== INSTALAR ===================== -->
-<section class="seccion instalar" id="instalar" aria-labelledby="t-instalar">
+<section class="seccion instalar" id="instalar" data-numeral="VIII" data-lado="c" aria-labelledby="t-instalar">
   <svg class="laurel-fondo instalar__laurel" viewBox="0 0 240 240" aria-hidden="true"></svg>
   <div class="contenedor">
     <div class="cabeza-seccion centro aparece">
